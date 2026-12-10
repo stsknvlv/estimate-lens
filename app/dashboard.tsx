@@ -256,7 +256,7 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
           <p>
             {data.source === "clickup"
               ? "Data: a snapshot of closed tasks pulled from a ClickUp workspace through the ClickUp API."
-              : "Data: a synthetic, fictional ClickUp team generated with a fixed seed. People and product are made up."}{" "}
+              : "Data: a synthetic, fictional ClickUp team generated with a fixed seed; people and product are made up. The same 132 tasks live in a ClickUp workspace, and importing them through the ClickUp API reproduces this dataset exactly."}{" "}
             Time is ClickUp&apos;s time estimate vs tracked time. Averages are geometric means of tracked ÷ estimated.
           </p>
           {REPO_URL && <a href={REPO_URL} target="_blank" rel="noreferrer">How it works →</a>}

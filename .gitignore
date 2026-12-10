@@ -8,3 +8,4 @@ next-env.d.ts
 .vercel
 .clickup-seed-state.json
 .claude/
+data/tasks.clickup.json
