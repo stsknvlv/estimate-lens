@@ -8,7 +8,7 @@
 // Usage: npm run generate:insights   (reads .env.local if present)
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { buildFacts, templateInsights, type Finding, type Insights } from "../lib/insights";
+import { buildFacts, templateInsights, unsupportedNumbers, type Finding, type Insights } from "../lib/insights";
 import type { Dataset } from "../lib/types";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -25,19 +25,20 @@ Use only the FACTS below. In them, "factor" is tracked time / estimated time (1.
 "accurateShare" is the share of tasks within ±20% of the estimate, "p80" covers 4 of 5 tasks,
 "early*" are the sprints before the estimation retro and "late*" the sprints after it.
 
-Write 6 findings, one each about: the worst task type, the #legacy tag, large tasks vs medium ones,
+Write 6 findings, one each about: the worst task type, the #legacy tag, task size (which size bucket overruns most and why that is plausible),
 the most padded task type (factor below 1), the spread between people, and the trend after the retro.
 
 Rules:
 - Say "took 1.66× the estimate" or "ran 66% over". Never write "factor", "accurate share", "spread", "P80" or other field names.
-- Titles: a plain claim of 3 to 7 words. Bodies: 1 or 2 short sentences with the key numbers.
+- Write shares as percentages (0.35 -> 35%).
+- Titles: a plain claim of 3 to 7 words in sentence case (only the first word capitalised). Bodies: 1 or 2 short sentences with the key numbers.
   Actions: 1 concrete sentence the team can do next sprint.
-- People: talk about habits and task mix, never blame a person.
-- Headline exactly: "Work takes X× the estimate" with the overall number.
-- Summary: 2 or 3 sentences, hours rounded to whole numbers.
+- People: the team is fictional, so name the two people at either end, and frame it as habits and task mix, not blame.
+- Tones: "overrun" for work that ran over (including the people finding), "padding" for work that finished early, "good" only for the trend.
+- Summary: 2 or 3 sentences. Round every hour figure to a whole number everywhere (248.5 -> 249).
 - Never use a number that is not in the facts. No marketing words, no exclamation marks.
 
-Return JSON: {"headline": string, "summary": string,
+Return JSON: {"summary": string,
 "findings": [{"title": string, "body": string, "action": string, "tone": "overrun"|"padding"|"good"}]}
 
 FACTS:
@@ -53,19 +54,27 @@ ${JSON.stringify(facts, (k, v) => (typeof v === "number" ? Math.round(v * 100) /
   });
   if (!res.ok) throw new Error(`Gemini ${res.status}: ${await res.text()}`);
   const body = await res.json();
-  const parsed = JSON.parse(body.candidates[0].content.parts[0].text) as { headline: string; summary: string; findings: Finding[] };
-  return { ...template, source: "gemini", model: MODEL, headline: parsed.headline, summary: parsed.summary, findings: parsed.findings };
+  const parsed = JSON.parse(body.candidates[0].content.parts[0].text) as { summary: string; findings: Finding[] };
+  const text = [parsed.summary, ...parsed.findings.flatMap((f) => [f.title, f.body, f.action])].join(" ");
+  const bad = unsupportedNumbers(text, facts);
+  if (bad.length) throw new Error(`numbers not found in the facts: ${bad.join(", ")}`);
+  return { ...template, source: "gemini", model: MODEL, summary: parsed.summary, findings: parsed.findings };
 }
 
 async function main() {
   const key = process.env.GEMINI_API_KEY;
   let insights = template;
   if (key) {
-    try {
-      insights = await fromGemini(key);
-    } catch (err) {
-      console.warn(`Gemini failed, falling back to the template: ${(err as Error).message}`);
+    // Retry a few times: the model is sometimes overloaded or slips a number.
+    for (let attempt = 1; attempt <= 4 && insights.source === "template"; attempt++) {
+      try {
+        insights = await fromGemini(key);
+      } catch (err) {
+        console.warn(`Attempt ${attempt}: ${(err as Error).message.slice(0, 160)}`);
+        await new Promise((r) => setTimeout(r, 3000 * attempt));
+      }
     }
+    if (insights.source === "template") console.warn("Gemini gave no usable answer, using the template.");
   } else {
     console.log("GEMINI_API_KEY not set, using the deterministic template.");
   }

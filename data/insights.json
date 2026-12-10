@@ -1,75 +1,75 @@
 {
   "source": "gemini",
   "generatedAt": "2026-12-10",
-  "headline": "Work takes 1.2× the estimate",
-  "summary": "Across 8 sprints and 300 tasks, the team estimated 1672 hours but tracked 2331 hours. Overall, work took 1.2× the estimate, with 47% of tasks completed within 20% of their planned time.",
+  "headline": "Work takes 1.20× the estimate",
+  "summary": "Across 8 sprints and 132 tasks, Pocketly Mobile tracked 1158 hours against an estimated 899 hours, taking 1.20× the estimate overall. Only 47% of tasks were accurate within bounds, while 42% ran over.",
   "findings": [
     {
-      "title": "Integration tasks ran 66% over estimate",
-      "body": "Integration tasks took 1.66× the estimate, with 74% running over schedule. Only 22% of these 27 tasks finished within 20% of their estimate.",
-      "action": "Break down integration work into smaller technical spikes before committing to sprint estimates.",
+      "title": "Integration tasks show the highest overruns",
+      "body": "Integration tasks took 1.83× the estimate, tracking 249 hours against 153 estimated hours. Only 20% of these tasks were accurate, while 80% ran over.",
+      "action": "Break down integration work into smaller technical subtasks before committing to sprint estimates.",
       "tone": "overrun"
     },
     {
-      "title": "Legacy code tasks significantly exceed planned hours",
-      "body": "Tasks tagged legacy took 1.48× the estimate across 50 tasks. The team estimated 129 hours but tracked 209 hours on this work.",
-      "action": "Add buffer time for unexpected complexity when planning legacy codebase updates.",
+      "title": "Legacy tag work consistently exceeds estimates",
+      "body": "Tasks tagged with legacy took 1.39× the estimate, spending 67 tracked hours on 48 estimated hours across 16 tasks. Half of these tasks ran over, with only 31% falling within accurate bounds.",
+      "action": "Add a mandatory risk buffer when estimating tasks touching legacy code.",
       "tone": "overrun"
     },
     {
-      "title": "Large tasks overrun far more than medium",
-      "body": "Large tasks took 1.48× the estimate with a 74% overrun rate. Medium tasks were much closer, taking 1.2× the estimate with 58% hitting within 20% of planned time.",
-      "action": "Split any task estimated over 8 hours into smaller medium tasks next sprint.",
+      "title": "Small tasks overrun most by ratio",
+      "body": "Small tasks took 1.27× the estimate, accumulating 79 tracked hours on 53 estimated hours across 39 items. Context switching and minor unexpected friction easily skew short initial estimates.",
+      "action": "Re-evaluate baseline estimates for small items to account for unexpected context switching.",
       "tone": "overrun"
     },
     {
-      "title": "Chore tasks consistently finish under estimate",
-      "body": "Chore tasks took 0.87× the estimate across 50 tasks. The team tracked 88 hours against 94.5 estimated hours.",
-      "action": "Reduce default estimates for chore tasks to avoid over-allocating sprint capacity.",
+      "title": "Chore tasks carry excess estimation padding",
+      "body": "Chore tasks took 0.82× the estimate across 18 items. The team tracked 34 hours against 41 estimated hours, with zero overruns.",
+      "action": "Reduce default estimates on routine chores during sprint planning.",
       "tone": "padding"
     },
     {
-      "title": "Estimation accuracy varies widely across team habits",
-      "body": "Work assigned to Jonah Reed took 1.41× the estimate, while Maya Chen completed tasks at 0.97× the estimate. Jonah's task mix had a 38% accuracy rate compared to Maya's 62%.",
-      "action": "Pair team members during estimation to share scoping practices across different task types.",
+      "title": "Estimation variance spans across team members",
+      "body": "Jonah Reed took 1.35× the estimate across 21 tasks, whereas Maya Chen took 1.05× the estimate across 17 tasks. This highlights differences in task assignment mix and historical estimation habits.",
+      "action": "Pair team members during estimation sessions to align scoping techniques across task types.",
       "tone": "overrun"
     },
     {
-      "title": "Estimation accuracy improved following the retrospective",
-      "body": "Work in earlier sprints took 1.28× the estimate with 41% accuracy. In later sprints after the retro, work took 1.13× the estimate and accuracy reached 53%.",
-      "action": "Continue using the post-retro estimation guidelines during the next sprint planning session.",
+      "title": "Post retro estimates show clear improvement",
+      "body": "Accuracy improved from 35% in early sprints to 59% in late sprints. Work duration dropped from 1.27× the estimate down to 1.13× the estimate.",
+      "action": "Maintain the revised estimation checklist established during the retro.",
       "tone": "good"
     }
   ],
   "rules": [
     {
       "key": "integration",
-      "multiplier": 1.55,
-      "buffer": 0.6,
-      "note": "High variance: split the task or add a spike first."
+      "multiplier": 1.75,
+      "buffer": 0.35,
+      "note": "Consistently underestimated."
     },
     {
       "key": "bug",
       "multiplier": 1.25,
-      "buffer": 0.5,
+      "buffer": 0.4,
       "note": "Consistently underestimated."
     },
     {
       "key": "feature",
-      "multiplier": 1.2,
+      "multiplier": 1.25,
       "buffer": 0.2,
       "note": "Consistently underestimated."
     },
     {
       "key": "spike",
-      "multiplier": 1,
+      "multiplier": 0.95,
       "buffer": 0.15,
-      "note": "Estimates are on target; keep doing what you do."
+      "note": "Estimates are padded; trim them."
     },
     {
       "key": "chore",
-      "multiplier": 0.9,
-      "buffer": 0.15,
+      "multiplier": 0.75,
+      "buffer": 0.35,
       "note": "Estimates are padded; trim them."
     }
   ],

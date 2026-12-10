@@ -2,6 +2,7 @@
 // Never imported by the web app: the deployed demo makes no ClickUp calls.
 
 const BASE = "https://api.clickup.com/api/v2";
+export const V3 = "https://api.clickup.com/api/v3";
 const MIN_GAP_MS = 650; // the free plan allows 100 requests per minute
 
 let last = 0;
@@ -13,7 +14,7 @@ export async function clickup<T = any>(token: string, method: string, path: stri
     if (wait > 0) await sleep(wait);
     last = Date.now();
 
-    const res = await fetch(BASE + path, {
+    const res = await fetch(path.startsWith("https://") ? path : BASE + path, {
       method,
       headers: { Authorization: token, "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -24,7 +25,8 @@ export async function clickup<T = any>(token: string, method: string, path: stri
       continue;
     }
     if (!res.ok) throw new Error(`${method} ${path} -> ${res.status}: ${await res.text()}`);
-    return (await res.json()) as T;
+    const text = await res.text(); // DELETE and some PUTs return an empty body
+    return (text ? JSON.parse(text) : {}) as T;
   }
   throw new Error(`${method} ${path}: still rate limited after 5 attempts`);
 }

@@ -8,6 +8,8 @@
 //  - large tasks (16h+) overrun more than small ones;
 //  - each person has their own bias (a cautious senior, an optimistic junior);
 //  - after an estimation retro at the end of sprint 4 the bias and noise shrink.
+//
+// See generateDataset() at the bottom for how the current demo is built.
 
 import type { Dataset, Sprint, Task, TaskType } from "./types";
 
@@ -107,12 +109,12 @@ const pick = <T,>(rand: () => number, items: T[]) => items[Math.floor(rand() * i
 const roundQuarter = (h: number) => Math.max(0.25, Math.round(h * 4) / 4);
 const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
-export function buildSprints(count = 8, firstStart = "2026-08-17"): Sprint[] {
+export function buildSprints(count = 8, firstStart = "2026-08-17", weeks = 2): Sprint[] {
   return Array.from({ length: count }, (_, i) => {
     const start = new Date(`${firstStart}T00:00:00Z`);
-    start.setUTCDate(start.getUTCDate() + i * 14);
+    start.setUTCDate(start.getUTCDate() + i * 7 * weeks);
     const end = new Date(start);
-    end.setUTCDate(end.getUTCDate() + 11); // two-week sprint, closes on Friday of week two
+    end.setUTCDate(end.getUTCDate() + 7 * (weeks - 1) + 4); // closes on the Friday of its last week
     return { number: i + 1, name: `Sprint ${i + 1}`, start: isoDate(start), end: isoDate(end) };
   });
 }
@@ -135,7 +137,17 @@ function clickupId(rand: () => number) {
   return "86c" + Array.from({ length: 6 }, () => "0123456789abcdefghijklmnopqrstuvwxyz"[Math.floor(rand() * 36)]).join("");
 }
 
-export function generateDataset(seed = 20260817, taskCount = 300): Dataset {
+/**
+ * Version 1 of the generator: 300 tasks in eight two-week sprints. FROZEN.
+ *
+ * The first POOL_SIZE tasks of this output were pushed to ClickUp with their
+ * time entries. ClickUp's free plan caps time tracking and then locks time
+ * entries, so the tracked hours in ClickUp can no longer change. The current
+ * demo (generateDataset below) reuses that work: same task names, types,
+ * topical tags and tracked hours. Do not change this function or the
+ * constants it reads, or the demo and the ClickUp workspace drift apart.
+ */
+export function generateWorkPool(seed = 20260817, taskCount = 300): Dataset {
   const rand = mulberry32(seed);
   const sprints = buildSprints();
   const people = Object.keys(PEOPLE);
@@ -198,5 +210,77 @@ export function generateDataset(seed = 20260817, taskCount = 300): Dataset {
     sprints,
     people,
     tasks,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Current demo dataset
+// ---------------------------------------------------------------------------
+
+/** Tasks of the frozen pool that have a ClickUp time entry. */
+export const POOL_SIZE = 132;
+
+/** Estimates people actually give: a rough, Fibonacci-like scale. */
+const ESTIMATE_SCALE = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32];
+
+function snapEstimate(hours: number) {
+  return ESTIMATE_SCALE.reduce((best, v) => (Math.abs(Math.log(v / hours)) < Math.abs(Math.log(best / hours)) ? v : best));
+}
+
+/**
+ * The demo team: 132 closed tasks over eight one-week sprints.
+ *
+ * The work itself (name, type, topical tags, tracked hours) comes from the
+ * frozen pool. This step decides who did each task, in which sprint, and what
+ * they estimated, and that is where the patterns are planted: the estimate is
+ * the tracked time divided by a planted overrun ratio, snapped to the scale
+ * people really use.
+ */
+export function generateDataset(seed = 20261012): Dataset {
+  const rand = mulberry32(seed);
+  const pool = generateWorkPool().tasks.slice(0, POOL_SIZE);
+  const sprints = buildSprints(8, "2026-08-17", 1);
+  const people = Object.keys(PEOPLE);
+
+  // Deterministic shuffle so each sprint gets a realistic mix of work.
+  const order = pool.map((t, i) => ({ t, k: rand(), i })).sort((a, b) => a.k - b.k);
+
+  const tasks: Task[] = order.map(({ t }, i) => {
+    const sprint = sprints[Math.floor((i / pool.length) * sprints.length)];
+    const assignee = pickWeighted(
+      rand,
+      Object.fromEntries(people.map((p) => [p, PEOPLE[p].mix[t.type] ?? 1])) as Record<string, number>,
+    );
+
+    let systematic = TYPE_BIAS[t.type] * PEOPLE[assignee].bias;
+    for (const tag of t.tags) systematic *= TAG_BIAS[tag] ?? 1;
+    if (sprint.number > RETRO_AFTER_SPRINT) systematic = Math.exp(Math.log(systematic) * 0.4);
+
+    const noise = TYPE_NOISE[t.type] * (sprint.number > RETRO_AFTER_SPRINT ? 0.7 : 1);
+    let ratio = systematic * Math.exp(gaussian(rand) * noise);
+    if (t.type !== "spike" && rand() < 0.03) ratio *= 2.3; // the occasional blocked task
+    // Big work is underestimated more: anything estimated at 12h+ hides extra scope.
+    const bigBoost = sprint.number > RETRO_AFTER_SPRINT ? 1.2 : 1.45;
+    if (t.type !== "spike" && t.trackedHours / (ratio * bigBoost) >= 11) ratio *= bigBoost;
+
+    let estimateHours = snapEstimate(t.trackedHours / ratio);
+    // Spikes are time-boxed: nobody runs far past the box.
+    while (t.type === "spike" && t.trackedHours / estimateHours > 1.15 && estimateHours < 32) {
+      estimateHours = ESTIMATE_SCALE[ESTIMATE_SCALE.indexOf(estimateHours) + 1];
+    }
+
+    const closed = new Date(`${sprint.start}T00:00:00Z`);
+    closed.setUTCDate(closed.getUTCDate() + Math.floor(rand() * 5));
+    return { ...t, assignee, sprint: sprint.number, estimateHours, dateClosed: isoDate(closed) };
+  });
+
+  return {
+    source: "synthetic",
+    team: DEMO_TEAM,
+    workspace: DEMO_WORKSPACE,
+    generatedAt: "2026-12-10",
+    sprints,
+    people,
+    tasks: tasks.sort((a, b) => a.sprint - b.sprint || a.dateClosed.localeCompare(b.dateClosed)),
   };
 }

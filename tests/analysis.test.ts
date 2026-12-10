@@ -58,3 +58,24 @@ test("calculator gives a P80 above P50 and grows for risky inputs", () => {
   assert.ok(base.safe >= base.expected);
   assert.ok(risky.expected > base.expected);
 });
+
+test("the demo keeps the tracked hours already locked in ClickUp", async () => {
+  const { generateWorkPool, POOL_SIZE } = await import("../lib/generate");
+  const pool = new Map(generateWorkPool().tasks.slice(0, POOL_SIZE).map((t) => [t.id, t]));
+  const { tasks } = generateDataset();
+  assert.equal(tasks.length, POOL_SIZE);
+  for (const t of tasks) {
+    const p = pool.get(t.id)!;
+    assert.equal(t.trackedHours, p.trackedHours);
+    assert.equal(t.name, p.name);
+    assert.equal(t.type, p.type);
+  }
+});
+
+test("the number guard rejects figures that are not in the facts", async () => {
+  const { buildFacts, unsupportedNumbers } = await import("../lib/insights");
+  const facts = buildFacts(generateDataset());
+  const integration = facts.byType.find((g) => g.key === "integration")!;
+  assert.deepEqual(unsupportedNumbers(`Integration took ${integration.factor.toFixed(2)}× the estimate`, facts), []);
+  assert.deepEqual(unsupportedNumbers("Integration took 7.77× the estimate and ran 444% over", facts), ["7.77×", "444%"]);
+});

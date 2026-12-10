@@ -82,13 +82,19 @@ export function templateInsights(f: Facts, generatedAt: string): Insights {
       body: `Tasks tagged #legacy ran at ${times(legacy.factor)} the estimate across ${legacy.count} tasks. Most of the extra time goes on understanding old code before changing it.`,
       action: `Add ${pct(recommend(legacy).multiplier - 1)} to anything that touches legacy modules, or budget a separate investigation subtask.`,
     });
-  if (largest)
+  const worstSize = f.bySize[0];
+  const bestSize = f.bySize[f.bySize.length - 1];
+  if (worstSize && worstSize !== bestSize && worstSize.factor - bestSize.factor > 0.05) {
+    const isLarge = worstSize === largest;
     findings.push({
       tone: "overrun",
-      title: "Big tasks drift the most",
-      body: `Tasks estimated at 12h or more overran by ${pct(largest.factor - 1)} on average, versus ${pct((f.bySize.find((g) => g.key.startsWith("Medium"))?.factor ?? 1) - 1)} for medium ones.`,
-      action: "Split anything over 8h before the sprint starts; the pieces are estimated more honestly.",
+      title: isLarge ? "Big tasks drift the most" : "Small tasks slip more than expected",
+      body: `${worstSize.key} tasks ran ${pct(worstSize.factor - 1)} over on average, versus ${pct(bestSize.factor - 1)} for ${bestSize.key.split(" ")[0].toLowerCase()} ones.`,
+      action: isLarge
+        ? "Split anything over 8h before the sprint starts; the pieces are estimated more honestly."
+        : "Stop estimating anything below an hour; give small tasks a 1–2h floor to cover review and context switching.",
     });
+  }
   if (paddedType.factor < 0.97)
     findings.push({
     tone: "padding",
@@ -113,7 +119,7 @@ export function templateInsights(f: Facts, generatedAt: string): Insights {
     source: "template",
     generatedAt,
     headline: `Work takes ${times(f.overall.factor)} the estimate`,
-    summary: `Across ${f.taskCount} closed tasks in ${f.sprintCount} sprints, ${f.team} tracked ${Math.round(f.overall.trackedHours)}h against ${Math.round(f.overall.estimateHours)}h estimated. The overrun is concentrated in a few places: ${worstType.key} work, legacy code and large tasks. Accuracy has improved since the mid-project retro.`,
+    summary: `Across ${f.taskCount} closed tasks in ${f.sprintCount} sprints, ${f.team} tracked ${Math.round(f.overall.trackedHours)}h against ${Math.round(f.overall.estimateHours)}h estimated. The overrun is concentrated in a few places: ${worstType.key} work, legacy code and ${worstSize.key.split(" ")[0].toLowerCase()} tasks. Accuracy has improved since the mid-project retro.`,
     findings,
     rules: f.byType.map((g) => {
       const r = recommend(g);
@@ -123,3 +129,35 @@ export function templateInsights(f: Facts, generatedAt: string): Insights {
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ----- Guard against invented numbers -----
+
+function collectNumbers(value: unknown, out: number[] = []): number[] {
+  if (typeof value === "number" && Number.isFinite(value)) out.push(value);
+  else if (Array.isArray(value)) value.forEach((v) => collectNumbers(v, out));
+  else if (value && typeof value === "object") Object.values(value).forEach((v) => collectNumbers(v, out));
+  return out;
+}
+
+/**
+ * Returns the figures in `text` that cannot be derived from the facts.
+ * Checked by unit: "1.66×" must be a ratio in the facts (±0.01), "27%" a share
+ * or a ratio expressed as % over/under (±1), "249 hours" an hour total (±1).
+ * Bare numbers (counts, sprint numbers) are not checked.
+ */
+export function unsupportedNumbers(text: string, facts: Facts): string[] {
+  const nums = collectNumbers(facts);
+  const near = (n: number, candidates: number[], tol: number) => candidates.some((a) => Math.abs(a - n) <= tol);
+  const percents = nums.flatMap((v) => [v * 100, Math.abs(v - 1) * 100]);
+  const bad: string[] = [];
+  for (const m of text.matchAll(/(\d+(?:\.\d+)?)\s*(×|x\b|%|h\b|hours?\b)/g)) {
+    const n = Number(m[1]);
+    const unit = m[2];
+    const ok =
+      unit === "%" ? near(n, percents, 1) || [20, 80, 100].includes(n)
+      : unit.startsWith("h") ? near(n, nums, 1) || n <= 16
+      : near(n, nums, 0.011);
+    if (!ok) bad.push(m[0]);
+  }
+  return bad;
+}

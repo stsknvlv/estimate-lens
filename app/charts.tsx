@@ -20,6 +20,9 @@ export function bucket(factor: number) {
   return 4;
 }
 
+/** Round chart geometry so server and browser math produce identical markup. */
+const px = (v: number) => Math.round(v * 100) / 100;
+
 export const fmtX = (v: number) => `${v.toFixed(2)}×`;
 export const fmtH = (v: number) => `${Number.isInteger(v) ? v : v.toFixed(v < 10 ? 2 : 1).replace(/0$/, "")}h`;
 export const fmtPct = (v: number) => `${Math.round(v * 100)}%`;
@@ -61,8 +64,8 @@ export function EstimateScatter({ tasks, highlight }: { tasks: Task[]; highlight
   const W = 640, H = 420, L = 52, R = 16, T = 14, B = 44;
   const clampX = (v: number) => Math.min(X_MAX, Math.max(X_MIN, v));
   const clampY = (v: number) => Math.min(Y_MAX, Math.max(Y_MIN, v));
-  const lx = (v: number) => L + ((Math.log2(clampX(v)) - Math.log2(X_MIN)) / (Math.log2(X_MAX) - Math.log2(X_MIN))) * (W - L - R);
-  const ly = (v: number) => H - B - ((Math.log2(clampY(v)) - Math.log2(Y_MIN)) / (Math.log2(Y_MAX) - Math.log2(Y_MIN))) * (H - T - B);
+  const lx = (v: number) => px(L + ((Math.log2(clampX(v)) - Math.log2(X_MIN)) / (Math.log2(X_MAX) - Math.log2(X_MIN))) * (W - L - R));
+  const ly = (v: number) => px(H - B - ((Math.log2(clampY(v)) - Math.log2(Y_MIN)) / (Math.log2(Y_MAX) - Math.log2(Y_MIN))) * (H - T - B));
   const xTicks = [0.5, 1, 2, 4, 8, 16, 32];
   const yTicks = [0.5, 1, 2, 4, 8, 16, 32, 64];
   // Deterministic jitter so tasks with identical values do not hide each other.
@@ -141,7 +144,7 @@ function TaskTip({ task }: { task: Task }) {
 export function BiasBars({ groups, label }: { groups: GroupStats[]; label: (k: string) => string }) {
   const { show, hide, node } = useTip();
   const min = 0.6, max = 2;
-  const pos = (v: number) => ((Math.log(Math.min(max, Math.max(min, v))) - Math.log(min)) / (Math.log(max) - Math.log(min))) * 100;
+  const pos = (v: number) => px(((Math.log(Math.min(max, Math.max(min, v))) - Math.log(min)) / (Math.log(max) - Math.log(min))) * 100);
   const one = pos(1);
   return (
     <div className="chart bias">
@@ -179,7 +182,7 @@ export function BiasBars({ groups, label }: { groups: GroupStats[]; label: (k: s
             </span>
             <span className="biasTrack">
               <span className="biasOne" style={{ left: `${one}%` }} />
-              <span className={`biasBar b${bucket(g.factor)} ${g.factor >= 1 ? "right" : "left"}`} style={{ left: `${left}%`, width: `${Math.max(width, 0.6)}%` }} />
+              <span className={`biasBar b${bucket(g.factor)} ${g.factor >= 1 ? "right" : "left"}`} style={{ left: `${px(left)}%`, width: `${px(Math.max(width, 0.6))}%` }} />
             </span>
             <span className="biasValue">{fmtX(g.factor)}</span>
           </div>
@@ -196,8 +199,8 @@ export function SprintTrend({ points, retroAfter }: { points: SprintPoint[]; ret
   const { show, hide, node } = useTip();
   const W = 640, H = 250, L = 46, R = 16, T = 18, B = 34;
   const yMin = 0.9, yMax = 2.2;
-  const x = (i: number) => L + (i / (points.length - 1)) * (W - L - R);
-  const y = (v: number) => T + (1 - (Math.min(yMax, Math.max(yMin, v)) - yMin) / (yMax - yMin)) * (H - T - B);
+  const x = (i: number) => px(L + (i / (points.length - 1)) * (W - L - R));
+  const y = (v: number) => px(T + (1 - (Math.min(yMax, Math.max(yMin, v)) - yMin) / (yMax - yMin)) * (H - T - B));
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p.factor)}`).join(" ");
   const area = `M${x(0)},${y(points[0].p80)} ` + points.map((p, i) => `L${x(i)},${y(p.p80)}`).join(" ") + " " + [...points].reverse().map((p, i) => `L${x(points.length - 1 - i)},${y(p.median)}`).join(" ") + " Z";
   const retroX = (x(retroAfter - 1) + x(retroAfter)) / 2;
