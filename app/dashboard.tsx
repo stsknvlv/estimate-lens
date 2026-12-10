@@ -8,7 +8,8 @@ import type { Insights } from "../lib/insights";
 import { TASK_TYPES, type Dataset, type Task, type TaskType } from "../lib/types";
 import { AccuracyBars, BiasBars, DivergingLegend, EstimateScatter, Heatmap, SprintTrend, bucket, fmtH, fmtPct, fmtX } from "./charts";
 
-const REPO_URL = "https://github.com/stskn/estimate-lens";
+// Set NEXT_PUBLIC_REPO_URL in Vercel to show the source links.
+const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL;
 
 const TYPE_LABEL: Record<string, string> = { feature: "Feature", bug: "Bug", chore: "Chore", integration: "Integration", spike: "Spike" };
 const DIMENSIONS: { id: Dimension; label: string }[] = [
@@ -55,7 +56,7 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
         </div>
         <div className="topMeta">
           <span className="chip">{data.source === "clickup" ? "Live ClickUp snapshot" : "Demo data"}</span>
-          <a className="ghost" href={REPO_URL} target="_blank" rel="noreferrer"><Code2 size={15} /> Source</a>
+          {REPO_URL && <a className="ghost" href={REPO_URL} target="_blank" rel="noreferrer"><Code2 size={15} /> Source</a>}
         </div>
       </header>
 
@@ -258,7 +259,7 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
               : "Data: a synthetic, fictional ClickUp team generated with a fixed seed. People and product are made up."}{" "}
             Time is ClickUp&apos;s time estimate vs tracked time. Averages are geometric means of tracked ÷ estimated.
           </p>
-          <a href={REPO_URL} target="_blank" rel="noreferrer">How it works →</a>
+          {REPO_URL && <a href={REPO_URL} target="_blank" rel="noreferrer">How it works →</a>}
         </footer>
       </main>
     </div>
