@@ -1,0 +1,76 @@
+{
+  "source": "template",
+  "generatedAt": "2026-12-10",
+  "headline": "Work takes 1.20× the estimate",
+  "summary": "Across 300 closed tasks in 8 sprints, Pocketly Mobile tracked 2331h against 1672h estimated. The overrun is concentrated in a few places: integration work, legacy code and large tasks. Accuracy has improved since the mid-project retro.",
+  "findings": [
+    {
+      "tone": "overrun",
+      "title": "Integration work is the biggest blind spot",
+      "body": "Integration tasks took 1.66× their estimate on average and only 22% landed within ±20%. The spread is wide (P80 is 2.45×), so a single multiplier will not fix them on its own.",
+      "action": "Multiply integration estimates by 1.55 and run a short spike before committing to anything over 8h."
+    },
+    {
+      "tone": "overrun",
+      "title": "Legacy code hides extra work",
+      "body": "Tasks tagged #legacy ran at 1.48× the estimate across 50 tasks. Most of the extra time goes on understanding old code before changing it.",
+      "action": "Add 35% to anything that touches legacy modules, or budget a separate investigation subtask."
+    },
+    {
+      "tone": "overrun",
+      "title": "Big tasks drift the most",
+      "body": "Tasks estimated at 12h or more overran by 48% on average, versus 20% for medium ones.",
+      "action": "Split anything over 8h before the sprint starts; the pieces are estimated more honestly."
+    },
+    {
+      "tone": "padding",
+      "title": "Chore estimates are padded",
+      "body": "Chore tasks finished at 0.87× the estimate. That spare time is invisible capacity the plan does not use.",
+      "action": "Trim chore estimates by about 10% or pull in an extra item each sprint."
+    },
+    {
+      "tone": "overrun",
+      "title": "Bias is personal, not just per task type",
+      "body": "Jonah Reed runs at 1.41× while Maya Chen runs at 0.97×. Part of that is task mix, but the gap stays after accounting for it.",
+      "action": "Use planning poker for tasks over 4h so optimistic and cautious estimates meet in the middle."
+    },
+    {
+      "tone": "good",
+      "title": "The estimation retro worked",
+      "body": "In the first 4 sprints work took 1.28× the estimate; since then it has been 1.13×. Accurate estimates rose from 41% to 53%.",
+      "action": "Keep re-estimating in planning and review this dashboard at each retro."
+    }
+  ],
+  "rules": [
+    {
+      "key": "integration",
+      "multiplier": 1.55,
+      "buffer": 0.6,
+      "note": "High variance: split the task or add a spike first."
+    },
+    {
+      "key": "bug",
+      "multiplier": 1.25,
+      "buffer": 0.5,
+      "note": "Consistently underestimated."
+    },
+    {
+      "key": "feature",
+      "multiplier": 1.2,
+      "buffer": 0.2,
+      "note": "Consistently underestimated."
+    },
+    {
+      "key": "spike",
+      "multiplier": 1,
+      "buffer": 0.15,
+      "note": "Estimates are on target; keep doing what you do."
+    },
+    {
+      "key": "chore",
+      "multiplier": 0.9,
+      "buffer": 0.15,
+      "note": "Estimates are padded; trim them."
+    }
+  ]
+}

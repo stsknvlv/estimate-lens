@@ -1,0 +1,32 @@
+{
+  "name": "estimate-lens",
+  "version": "1.0.0",
+  "description": "Estimation accuracy analysis for a ClickUp team",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "generate:demo": "tsx scripts/generate-demo-data.ts",
+    "generate:insights": "tsx scripts/generate-insights.ts",
+    "clickup:seed": "tsx scripts/clickup-seed.ts",
+    "clickup:import": "tsx scripts/clickup-import.ts"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "lucide-react": "^1.89.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
