@@ -146,7 +146,7 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
             <div className="panelHead">
               <div>
                 <h2>Who and what overruns</h2>
-                <p>Average tracked ÷ estimated time per group. Right of the line means it took longer.</p>
+                <p>Average tracked ÷ estimated time per group. Right of the 1× line means it took longer.</p>
               </div>
             </div>
             <div className="tabs" role="tablist">
@@ -197,7 +197,7 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
               </div>
             </div>
             <div className="tableWrap">
-              <table>
+              <table className="rules">
                 <thead>
                   <tr><th>Task type</th><th>Multiply by</th><th>+ Buffer</th><th>Why</th></tr>
                 </thead>
@@ -227,7 +227,7 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
               <p>The tasks that overran by the most hours. Worth a look in the next retro.</p>
             </div>
           </div>
-          <div className="tableWrap">
+          <div className="tableWrap missTable">
             <table>
               <thead>
                 <tr><th>Task</th><th>Type</th><th>Owner</th><th>Sprint</th><th className="num">Estimate</th><th className="num">Tracked</th><th className="num">Over</th></tr>
@@ -250,6 +250,22 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
               </tbody>
             </table>
           </div>
+          <ul className="missCards">
+            {misses.map(({ task, ratio, overHours }) => (
+              <li key={task.id}>
+                <div className="missTop">
+                  <strong>{task.name}</strong>
+                  <span className="over">+{fmtH(overHours)}</span>
+                </div>
+                <small>
+                  {typeLabel(task.type)} · {task.assignee} · Sprint {task.sprint}
+                </small>
+                <small>
+                  {fmtH(task.estimateHours)} estimated → {fmtH(task.trackedHours)} tracked ({fmtX(ratio)})
+                </small>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <footer className="foot">
@@ -296,7 +312,7 @@ function EstimateCalculator({ tasks, people }: { tasks: Task[]; people: string[]
   const [person, setPerson] = useState<string>("");
   const [tags, setTags] = useState<string[]>(["legacy"]);
   const recent = tasks.filter((t) => t.sprint > RETRO_AFTER_SPRINT);
-  const result = calculate(recent, { hours, type, assignee: person || undefined, tags });
+  const result = calculate(recent, { hours, type, assignee: person || undefined, tags }, tasks);
   const max = Math.max(result.safe, hours) * 1.08;
 
   const toggleTag = (t: string) => setTags((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
@@ -306,7 +322,7 @@ function EstimateCalculator({ tasks, people }: { tasks: Task[]; people: string[]
       <div className="panelHead">
         <div>
           <h2><Calculator size={17} /> Estimate calculator</h2>
-          <p>Enter a raw estimate. The correction uses sprints {RETRO_AFTER_SPRINT + 1}–{RETRO_AFTER_SPRINT + 4}, so it reflects how the team estimates now.</p>
+          <p>Enter a raw estimate. The bias comes from sprints {RETRO_AFTER_SPRINT + 1}–{RETRO_AFTER_SPRINT + 4}, so it reflects how the team estimates now; the safe figure uses the spread across all sprints.</p>
         </div>
       </div>
       <div className="calcGrid">

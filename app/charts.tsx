@@ -3,7 +3,7 @@
 // Hand-drawn SVG charts. No chart library: the shapes are simple and this
 // keeps the bundle small and the styling fully under our control.
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { GroupStats, HeatCell, SprintPoint } from "../lib/analysis";
 import type { Task } from "../lib/types";
 
@@ -24,7 +24,8 @@ export function bucket(factor: number) {
 const px = (v: number) => Math.round(v * 100) / 100;
 
 export const fmtX = (v: number) => `${v.toFixed(2)}×`;
-export const fmtH = (v: number) => `${Number.isInteger(v) ? v : v.toFixed(v < 10 ? 2 : 1).replace(/0$/, "")}h`;
+/** Hours with at most one decimal: 8h, 9.8h, 59.8h. */
+export const fmtH = (v: number) => `${Math.round(v * 10) / 10}h`;
 export const fmtPct = (v: number) => `${Math.round(v * 100)}%`;
 
 interface Tip {
@@ -33,24 +34,49 @@ interface Tip {
   content: ReactNode;
 }
 
+/**
+ * Tooltip in viewport coordinates (position: fixed), so no card or scroll
+ * container can clip it. It sits above the pointer, flips below near the top
+ * of the screen, stays inside the viewport horizontally and hides on scroll.
+ */
 function useTip() {
   const [tip, setTip] = useState<Tip | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+
   const show = (e: React.MouseEvent | React.FocusEvent, content: ReactNode) => {
-    const box = (e.currentTarget as Element).closest(".chart")!.getBoundingClientRect();
-    const target = (e as React.MouseEvent).clientX !== undefined && "clientX" in e
-      ? { x: (e as React.MouseEvent).clientX, y: (e as React.MouseEvent).clientY }
-      : (() => {
-          const r = (e.currentTarget as Element).getBoundingClientRect();
-          return { x: r.left + r.width / 2, y: r.top };
-        })();
-    setTip({ x: target.x - box.left, y: target.y - box.top, content });
+    if ("clientX" in e) {
+      setTip({ x: e.clientX, y: e.clientY, content });
+    } else {
+      const r = (e.currentTarget as Element).getBoundingClientRect();
+      setTip({ x: r.left + r.width / 2, y: r.top, content });
+    }
   };
+  const hide = () => setTip(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !tip) return;
+    const gap = 14, edge = 8;
+    const { width, height } = el.getBoundingClientRect();
+    const left = Math.min(Math.max(tip.x - width / 2, edge), window.innerWidth - width - edge);
+    const top = tip.y - height - gap < edge ? tip.y + gap + 6 : tip.y - height - gap;
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
+    el.style.visibility = "visible";
+  }, [tip]);
+
+  useEffect(() => {
+    if (!tip) return;
+    window.addEventListener("scroll", hide, { passive: true, capture: true });
+    return () => window.removeEventListener("scroll", hide, { capture: true });
+  }, [tip]);
+
   const node = tip ? (
-    <div className="tooltip" style={{ left: tip.x, top: tip.y }} role="status">
+    <div ref={ref} className="tooltip" role="status">
       {tip.content}
     </div>
   ) : null;
-  return { show, hide: () => setTip(null), node };
+  return { show, hide, node };
 }
 
 // ---------- Scatter: estimate vs actual ----------
@@ -92,7 +118,7 @@ export function EstimateScatter({ tasks, highlight }: { tasks: Task[]; highlight
           points={[[X_MIN, 1.2], [X_MAX, 1.2], [X_MAX, 0.8], [X_MIN, 0.8]].map(([v, k]) => `${lx(v)},${ly(v * k)}`).join(" ")}
         />
         <line className="diagonal" x1={lx(X_MIN)} y1={ly(X_MIN)} x2={lx(X_MAX)} y2={ly(X_MAX)} />
-        <text className="annot" x={lx(0.42)} y={ly(0.42 * 0.8) + 14}>perfect estimate (±20% band)</text>
+        <text className="annot diagLabel" x={lx(0.42)} y={ly(0.42 * 0.8) + 14}>perfect estimate (±20% band)</text>
         <text className="annot over" x={lx(0.7)} y={ly(24)}>took longer ↑</text>
         <text className="annot early" x={lx(16)} y={ly(1.5)}>finished early ↓</text>
         <text className="axisTitle" x={(L + W - R) / 2} y={H - 6} textAnchor="middle">Estimated hours</text>
@@ -150,7 +176,7 @@ export function BiasBars({ groups, label }: { groups: GroupStats[]; label: (k: s
     <div className="chart bias">
       <div className="biasAxis" aria-hidden>
         <span style={{ left: `${pos(0.75)}%` }}>0.75×</span>
-        <span style={{ left: `${one}%` }}>1× on estimate</span>
+        <span style={{ left: `${one}%` }}>1×</span>
         <span style={{ left: `${pos(1.5)}%` }}>1.5×</span>
         <span style={{ left: `${pos(2)}%` }}>2×</span>
       </div>
@@ -198,7 +224,10 @@ export function BiasBars({ groups, label }: { groups: GroupStats[]; label: (k: s
 export function SprintTrend({ points, retroAfter }: { points: SprintPoint[]; retroAfter: number }) {
   const { show, hide, node } = useTip();
   const W = 640, H = 250, L = 46, R = 16, T = 18, B = 34;
-  const yMin = 0.9, yMax = 2.2;
+  // Fit the scale to the data, in quarter steps, always showing the 1× line.
+  const yMin = Math.min(0.9, Math.floor(Math.min(...points.map((p) => p.median)) * 4) / 4);
+  const yMax = Math.max(1.5, Math.ceil(Math.max(...points.map((p) => Math.max(p.p80, p.factor))) * 4) / 4);
+  const yTicks = Array.from({ length: Math.round((yMax - 1) / 0.25) + 1 }, (_, i) => 1 + i * 0.25);
   const x = (i: number) => px(L + (i / (points.length - 1)) * (W - L - R));
   const y = (v: number) => px(T + (1 - (Math.min(yMax, Math.max(yMin, v)) - yMin) / (yMax - yMin)) * (H - T - B));
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p.factor)}`).join(" ");
@@ -207,7 +236,7 @@ export function SprintTrend({ points, retroAfter }: { points: SprintPoint[]; ret
   return (
     <div className="chart">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Average overrun factor per sprint">
-        {[1, 1.25, 1.5, 1.75, 2].map((v) => (
+        {yTicks.map((v) => (
           <g key={v}>
             <line className={v === 1 ? "baseline" : "grid"} x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
             <text className="tick" x={L - 8} y={y(v) + 4} textAnchor="end">{v.toFixed(2).replace(/0$/, "")}×</text>
@@ -263,7 +292,7 @@ export function AccuracyBars({ points, retroAfter }: { points: SprintPoint[]; re
 export function Heatmap({ cells, rows, cols, rowLabel, colLabel }: { cells: HeatCell[]; rows: string[]; cols: string[]; rowLabel: (k: string) => string; colLabel: (k: string) => string }) {
   const { show, hide, node } = useTip();
   return (
-    <div className="chart heat" style={{ gridTemplateColumns: `minmax(110px, 1.3fr) repeat(${cols.length}, minmax(52px, 1fr))` }}>
+    <div className="chart heat" style={{ gridTemplateColumns: `minmax(84px, 1.2fr) repeat(${cols.length}, minmax(44px, 1fr))` }}>
       <span />
       {cols.map((c) => (
         <span key={c} className="heatCol">{colLabel(c)}</span>

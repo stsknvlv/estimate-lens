@@ -160,7 +160,7 @@ h3 { font-size: 14.5px; }
 .dot:hover { r: 7; }
 
 .tooltip {
-  position: absolute; z-index: 10; pointer-events: none; transform: translate(-50%, calc(-100% - 12px));
+  position: fixed; z-index: 50; pointer-events: none; visibility: hidden; left: 0; top: 0;
   background: var(--ink); color: var(--page); border-radius: 8px; padding: 8px 10px; font-size: 12px;
   width: max-content; max-width: 280px; display: grid; gap: 2px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
 }
@@ -216,7 +216,7 @@ h3 { font-size: 14.5px; }
 
 /* heatmap */
 .heatScroll { overflow-x: auto; }
-.heat { display: grid; gap: 3px; min-width: 420px; }
+.heat { display: grid; gap: 3px; min-width: 340px; }
 .heatCol { font-size: 12px; color: var(--muted); text-align: center; padding-bottom: 4px; }
 .heatRow { font-size: 13px; align-self: center; }
 .heatCell {
@@ -245,6 +245,14 @@ tbody tr:last-child td { border-bottom: 0; }
 td small { color: var(--faint); }
 td.over { color: var(--over-ink); font-weight: 650; }
 td.over small { display: inline; margin-left: 4px; }
+.rules { min-width: 0; }
+.rules td:first-child { white-space: nowrap; }
+.missCards { display: none; list-style: none; margin: 0; padding: 0; }
+.missCards li { padding: 11px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.missCards li:last-child { border-bottom: 0; }
+.missTop { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.missTop strong { font-size: 13.5px; font-weight: 600; }
+.missTop .over { color: var(--over-ink); font-weight: 700; white-space: nowrap; }
 .typeDot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
 
 /* calculator */
@@ -273,22 +281,27 @@ input[type="range"] { width: 100%; accent-color: var(--tracked); }
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split, .split.even, .hero { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .split, .split.even { grid-template-columns: 1fr; }
+  .chart > svg { max-width: 720px; margin: 0 auto; }
 }
 @media (max-width: 640px) {
   .calcGrid { grid-template-columns: 1fr; }
+  .missTable { display: none; }
+  .missCards { display: block; }
+  .stat.good > strong { font-size: 20px; }
   .stat > strong { font-size: 23px; }
   .brand small, .chip { display: none; }
   .biasRow { grid-template-columns: 96px 1fr 48px; }
   .biasAxis { left: 106px; right: 58px; }
-  .biasAxis span:nth-child(2) { font-size: 0; }
-  .biasAxis span:nth-child(2)::after { content: "1×"; font-size: 11px; }
   .accuracy { padding-left: 0; gap: 4px; }
   .panel { padding: 15px; }
   .resultNumbers strong { font-size: 30px; }
   /* SVG charts scale down on phones, so their text needs larger user units. */
   .chart .tick, .chart .annot { font-size: 19px; }
   .chart .axisTitle { font-size: 20px; }
-  .heat { min-width: 400px; }
+  .chart .diagLabel { display: none; }
   .heatRow { font-size: 12px; }
 }

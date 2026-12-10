@@ -30,7 +30,7 @@ the most padded task type (factor below 1), the spread between people, and the t
 
 Rules:
 - Say "took 1.66× the estimate" or "ran 66% over". Never write "factor", "accurate share", "spread", "P80" or other field names.
-- Write shares as percentages (0.35 -> 35%).
+- Write shares as percentages (0.35 -> 35%). Call accurate tasks "within ±20% of the estimate", never "within bounds" or "accurate bounds".
 - Titles: a plain claim of 3 to 7 words in sentence case (only the first word capitalised). Bodies: 1 or 2 short sentences with the key numbers.
   Actions: 1 concrete sentence the team can do next sprint.
 - People: the team is fictional, so name the two people at either end, and frame it as habits and task mix, not blame.

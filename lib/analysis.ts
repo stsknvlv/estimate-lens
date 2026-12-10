@@ -160,13 +160,23 @@ export interface CalculatorResult {
 /**
  * Combines the task-type correction with smaller, shrunk adjustments for the
  * person and risky tags. Shrinkage (n / (n + 20)) keeps groups with few tasks
- * from swinging the result. Uses only recent sprints when asked, so the
- * calculator reflects how the team estimates now, not before the retro.
+ * from swinging the result.
+ *
+ * `tasks` is the recent work the bias is read from (e.g. sprints after the
+ * retro), so the calculator reflects how the team estimates now. `history`
+ * (all tasks) supplies the spread for the safe (P80) figure, because a handful
+ * of recent tasks cannot say how unpredictable a task type is, and stands in
+ * for the type's bias when fewer than MIN_RECENT recent tasks exist.
  */
-export function calculate(tasks: Task[], input: CalculatorInput): CalculatorResult {
+const MIN_RECENT = 6;
+
+export function calculate(tasks: Task[], input: CalculatorInput, history: Task[] = tasks): CalculatorResult {
   const overall = geoMean(tasks.map(ratio));
-  const typeTasks = tasks.filter((t) => t.type === input.type);
-  const typeStats = stats(input.type, typeTasks.length ? typeTasks : tasks);
+  const recentType = tasks.filter((t) => t.type === input.type);
+  const historyType = history.filter((t) => t.type === input.type);
+  const biasSource = recentType.length >= MIN_RECENT ? recentType : historyType.length ? historyType : tasks;
+  const typeStats = stats(input.type, biasSource);
+  const spreadStats = stats(input.type, historyType.length >= MIN_RECENT ? historyType : history);
   const steps = [{ label: `${input.type} tasks`, factor: typeStats.median }];
 
   const shrink = (subset: Task[]) => {
@@ -187,6 +197,6 @@ export function calculate(tasks: Task[], input: CalculatorInput): CalculatorResu
 
   const multiplier = steps.reduce((m, s) => m * s.factor, 1);
   const expected = input.hours * multiplier;
-  const safe = expected * (typeStats.p80 / typeStats.median);
+  const safe = expected * Math.max(1, spreadStats.p80 / spreadStats.median);
   return { expected, safe, multiplier, steps };
 }
