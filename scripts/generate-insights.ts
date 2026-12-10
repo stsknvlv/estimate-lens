@@ -13,21 +13,32 @@ import type { Dataset } from "../lib/types";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
-const MODEL = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash";
 const data: Dataset = JSON.parse(readFileSync("data/tasks.json", "utf8"));
 const facts = buildFacts(data);
 const today = new Date().toISOString().slice(0, 10);
 const template = templateInsights(facts, today);
 
 async function fromGemini(key: string): Promise<Insights> {
-  const prompt = `You are a delivery lead explaining estimation accuracy to a software team.
-Use only the facts below. "factor" is tracked time divided by estimated time (1.30 = took 30% longer).
-"accurateShare" is the share of tasks within ±20% of the estimate. "spread" is P80/P20.
-Write in plain English, short sentences, no jargon, no blame. Quote real numbers from the facts.
+  const prompt = `You are a delivery lead writing a short estimation review for a software team's retro.
+Use only the FACTS below. In them, "factor" is tracked time / estimated time (1.30 = ran 30% over),
+"accurateShare" is the share of tasks within ±20% of the estimate, "p80" covers 4 of 5 tasks,
+"early*" are the sprints before the estimation retro and "late*" the sprints after it.
 
-Return JSON: {"headline": string (max 8 words), "summary": string (2-3 sentences),
-"findings": [{"title": string, "body": string (1-2 sentences), "action": string (1 sentence), "tone": "overrun"|"padding"|"good"}]}
-with 5 or 6 findings covering task types, tags, task size, people (as a team habit, not a judgement) and the trend over sprints.
+Write 6 findings, one each about: the worst task type, the #legacy tag, large tasks vs medium ones,
+the most padded task type (factor below 1), the spread between people, and the trend after the retro.
+
+Rules:
+- Say "took 1.66× the estimate" or "ran 66% over". Never write "factor", "accurate share", "spread", "P80" or other field names.
+- Titles: a plain claim of 3 to 7 words. Bodies: 1 or 2 short sentences with the key numbers.
+  Actions: 1 concrete sentence the team can do next sprint.
+- People: talk about habits and task mix, never blame a person.
+- Headline exactly: "Work takes X× the estimate" with the overall number.
+- Summary: 2 or 3 sentences, hours rounded to whole numbers.
+- Never use a number that is not in the facts. No marketing words, no exclamation marks.
+
+Return JSON: {"headline": string, "summary": string,
+"findings": [{"title": string, "body": string, "action": string, "tone": "overrun"|"padding"|"good"}]}
 
 FACTS:
 ${JSON.stringify(facts, (k, v) => (typeof v === "number" ? Math.round(v * 100) / 100 : v))}`;
@@ -37,7 +48,7 @@ ${JSON.stringify(facts, (k, v) => (typeof v === "number" ? Math.round(v * 100) /
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: "application/json", temperature: 0.4 },
+      generationConfig: { responseMimeType: "application/json", temperature: 0.5 },
     }),
   });
   if (!res.ok) throw new Error(`Gemini ${res.status}: ${await res.text()}`);

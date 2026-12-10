@@ -105,8 +105,8 @@ async function main() {
         tid: state.tasks[task.id],
         start: ms(task.dateClosed, 17) - duration,
         duration,
-        description: "Work logged (demo)",
-        billable: false,
+        // No description or billable flag: those count as "advanced time tracking",
+        // which the free plan caps at 40 uses.
       });
       state.timed[task.id] = true;
       save();

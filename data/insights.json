@@ -1,44 +1,44 @@
 {
-  "source": "template",
+  "source": "gemini",
   "generatedAt": "2026-12-10",
-  "headline": "Work takes 1.20× the estimate",
-  "summary": "Across 300 closed tasks in 8 sprints, Pocketly Mobile tracked 2331h against 1672h estimated. The overrun is concentrated in a few places: integration work, legacy code and large tasks. Accuracy has improved since the mid-project retro.",
+  "headline": "Work takes 1.2× the estimate",
+  "summary": "Across 8 sprints and 300 tasks, the team estimated 1672 hours but tracked 2331 hours. Overall, work took 1.2× the estimate, with 47% of tasks completed within 20% of their planned time.",
   "findings": [
     {
-      "tone": "overrun",
-      "title": "Integration work is the biggest blind spot",
-      "body": "Integration tasks took 1.66× their estimate on average and only 22% landed within ±20%. The spread is wide (P80 is 2.45×), so a single multiplier will not fix them on its own.",
-      "action": "Multiply integration estimates by 1.55 and run a short spike before committing to anything over 8h."
+      "title": "Integration tasks ran 66% over estimate",
+      "body": "Integration tasks took 1.66× the estimate, with 74% running over schedule. Only 22% of these 27 tasks finished within 20% of their estimate.",
+      "action": "Break down integration work into smaller technical spikes before committing to sprint estimates.",
+      "tone": "overrun"
     },
     {
-      "tone": "overrun",
-      "title": "Legacy code hides extra work",
-      "body": "Tasks tagged #legacy ran at 1.48× the estimate across 50 tasks. Most of the extra time goes on understanding old code before changing it.",
-      "action": "Add 35% to anything that touches legacy modules, or budget a separate investigation subtask."
+      "title": "Legacy code tasks significantly exceed planned hours",
+      "body": "Tasks tagged legacy took 1.48× the estimate across 50 tasks. The team estimated 129 hours but tracked 209 hours on this work.",
+      "action": "Add buffer time for unexpected complexity when planning legacy codebase updates.",
+      "tone": "overrun"
     },
     {
-      "tone": "overrun",
-      "title": "Big tasks drift the most",
-      "body": "Tasks estimated at 12h or more overran by 48% on average, versus 20% for medium ones.",
-      "action": "Split anything over 8h before the sprint starts; the pieces are estimated more honestly."
+      "title": "Large tasks overrun far more than medium",
+      "body": "Large tasks took 1.48× the estimate with a 74% overrun rate. Medium tasks were much closer, taking 1.2× the estimate with 58% hitting within 20% of planned time.",
+      "action": "Split any task estimated over 8 hours into smaller medium tasks next sprint.",
+      "tone": "overrun"
     },
     {
-      "tone": "padding",
-      "title": "Chore estimates are padded",
-      "body": "Chore tasks finished at 0.87× the estimate. That spare time is invisible capacity the plan does not use.",
-      "action": "Trim chore estimates by about 10% or pull in an extra item each sprint."
+      "title": "Chore tasks consistently finish under estimate",
+      "body": "Chore tasks took 0.87× the estimate across 50 tasks. The team tracked 88 hours against 94.5 estimated hours.",
+      "action": "Reduce default estimates for chore tasks to avoid over-allocating sprint capacity.",
+      "tone": "padding"
     },
     {
-      "tone": "overrun",
-      "title": "Bias is personal, not just per task type",
-      "body": "Jonah Reed runs at 1.41× while Maya Chen runs at 0.97×. Part of that is task mix, but the gap stays after accounting for it.",
-      "action": "Use planning poker for tasks over 4h so optimistic and cautious estimates meet in the middle."
+      "title": "Estimation accuracy varies widely across team habits",
+      "body": "Work assigned to Jonah Reed took 1.41× the estimate, while Maya Chen completed tasks at 0.97× the estimate. Jonah's task mix had a 38% accuracy rate compared to Maya's 62%.",
+      "action": "Pair team members during estimation to share scoping practices across different task types.",
+      "tone": "overrun"
     },
     {
-      "tone": "good",
-      "title": "The estimation retro worked",
-      "body": "In the first 4 sprints work took 1.28× the estimate; since then it has been 1.13×. Accurate estimates rose from 41% to 53%.",
-      "action": "Keep re-estimating in planning and review this dashboard at each retro."
+      "title": "Estimation accuracy improved following the retrospective",
+      "body": "Work in earlier sprints took 1.28× the estimate with 41% accuracy. In later sprints after the retro, work took 1.13× the estimate and accuracy reached 53%.",
+      "action": "Continue using the post-retro estimation guidelines during the next sprint planning session.",
+      "tone": "good"
     }
   ],
   "rules": [
@@ -72,5 +72,6 @@
       "buffer": 0.15,
       "note": "Estimates are padded; trim them."
     }
-  ]
+  ],
+  "model": "gemini-3.5-flash"
 }

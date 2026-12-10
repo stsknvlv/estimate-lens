@@ -99,7 +99,7 @@ export function templateInsights(f: Facts, generatedAt: string): Insights {
   findings.push({
     tone: "overrun",
     title: "Bias is personal, not just per task type",
-    body: `${optimist.key} runs at ${times(optimist.factor)} while ${cautious.key} runs at ${times(cautious.factor)}. Part of that is task mix, but the gap stays after accounting for it.`,
+    body: `${optimist.key} runs at ${times(optimist.factor)} while ${cautious.key} runs at ${times(cautious.factor)}. Part of that is task mix: the people who pick up integrations and legacy bugs overrun more.`,
     action: "Use planning poker for tasks over 4h so optimistic and cautious estimates meet in the middle.",
   });
   findings.push({
