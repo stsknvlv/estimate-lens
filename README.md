@@ -8,6 +8,8 @@ tag, person and task size), explains the patterns in plain language and turns
 them into correction factors and a planning buffer. A calculator applies those
 corrections to a new estimate.
 
+**Live demo:** https://estimate-lens.vercel.app
+
 The public demo runs on a synthetic ClickUp team. It needs no accounts or keys,
 and visitors trigger no ClickUp or AI calls.
 
