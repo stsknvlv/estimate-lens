@@ -1,12 +1,12 @@
 # Estimate Lens
 
-**How accurate are your team's estimates, and how should you correct them?**
+**How long do tasks really take compared with the estimate, and how much should you add next time?**
 
 Estimate Lens takes closed ClickUp tasks with their time estimate and tracked
 time, finds where the team consistently over- or underestimates (by task type,
-tag, person and task size), explains the patterns in plain language and turns
-them into correction factors and a planning buffer. A calculator applies those
-corrections to a new estimate.
+tag, person and task size), explains the patterns in plain language and tells
+you how much to add to a new estimate. Everything is shown as "% longer than
+estimated", so it reads without any statistics background.
 
 **Live demo:** https://estimate-lens.vercel.app
 
@@ -15,23 +15,21 @@ and visitors trigger no ClickUp or AI calls.
 
 ## What you see
 
-- **Headline:** how much longer work takes than estimated, and the hours nobody planned for.
-- **Estimate vs actual:** every task on a log-log scatter, with the ±20% "accurate" band.
-- **Who and what overruns:** diverging bars by task type, tag, person or size.
-- **Trend over sprints:** average overrun and the median-to-P80 range per sprint, before and after an estimation retro.
-- **Task type × person heatmap:** where a personal habit meets a kind of work.
-- **What the data says:** a plain-language brief written by Gemini from the computed numbers (or a deterministic template without a key).
-- **Correction rules:** per task type, a multiplier (median overrun) and a buffer (median to P80).
-- **Estimate calculator:** raw estimate + type + owner + risk tags → likely (P50) and safe (P80) time, with each factor shown.
-- **Biggest misses:** the tasks that overran by the most hours.
+The page tells one short story first, with the analysis below it.
+
+1. **The answer:** "Tasks take 20% longer than planned", the planned-vs-actual hours bar, and three plain tiles (finished close to plan, took much longer, the change since the team's estimation retro).
+2. **Three things to know:** the biggest blind spot (integrations, +83%), hidden extra work (#legacy, +39%) and the improvement after the retro, each with one concrete action.
+3. **Plan your next task:** a calculator. Enter your normal estimate, the kind of task, who will do it and any risk tags; it returns "most likely" and "safe to promise" hours, with a "why these numbers?" breakdown.
+4. **Is the team getting better?** The average overrun per sprint, and the share of tasks that finished close to plan.
+5. **Detailed analysis** (collapsed, each chart has a one-line "how to read this"): every task on an estimate-vs-actual scatter, bars by task type, tag, person or size, a task type × person heatmap, a worked "what to plan when you estimate 8 hours" table, the biggest misses and the full written review.
 
 ## How the numbers work
 
 - Overrun ratio per task = tracked time ÷ estimated time.
 - Group averages are **geometric means**, so a 2× overrun and a 2× underrun cancel out instead of skewing the result upwards.
 - "Accurate" means within ±20% of the estimate.
-- **Multiplier** = median ratio of the group, rounded to 0.05. **Buffer** = P80 ÷ median − 1, which covers four tasks out of five.
-- The calculator uses only sprints after the retro, so it reflects how the team estimates now. The person and tag adjustments are shrunk towards 1 (weight n / (n + 20)), so small groups cannot swing the result.
+- The UI shows each ratio as a percentage (1.83 → "+83%", 0.82 → "−18%"). Internally the **multiplier** is the median ratio of a group, rounded to 0.05, and the **buffer** is P80 ÷ median − 1. "Most likely" is the multiplier applied to your estimate; "safe to promise" adds the buffer and covers four tasks out of five.
+- The calculator reads the bias from sprints after the retro, so it reflects how the team estimates now, and the spread behind "safe to promise" from all sprints. The person and tag adjustments are shrunk towards 1 (weight n / (n + 20)), so small groups cannot swing the result.
 - The AI never produces numbers: the multipliers and buffers come from the analysis, Gemini only writes the explanation, and every figure it writes is checked against the analysis before it is saved.
 
 ## Demo data
@@ -40,13 +38,13 @@ and visitors trigger no ClickUp or AI calls.
 
 | Planted pattern | Found by the analysis |
 |---|---|
-| Third-party integrations overrun most and vary most | Integration 1.83×, P80 2.37× |
-| Legacy code hides extra work | #legacy 1.39× |
-| Chores are padded | Chore 0.82×, none ran over |
-| Personal bias: an optimistic junior, a cautious senior | Leo 1.34×, Maya 1.05× |
-| An estimation retro after sprint 4 shrinks bias and noise | 1.27× → 1.13×, accuracy 35% → 59% |
+| Third-party integrations overrun most and vary most | Integration +83% |
+| Legacy code hides extra work | #legacy +39% |
+| Chores are padded | Chore −18%, none ran over |
+| Personal bias: an optimistic junior, a cautious senior | Leo +34%, Maya +5% |
+| An estimation retro after sprint 4 shrinks bias and noise | +27% → +13%, close-to-plan 35% → 59% |
 
-One pattern came out of the data rather than the plan: small tasks (2h or less) slip the most, 1.27× against 1.15× for medium ones, because quarter-hour time tracking and context switching weigh heavily on short work. The brief reports it as found.
+One pattern came out of the data rather than the plan: small tasks (2h or less) slip the most, +27% against +15% for medium ones, because quarter-hour time tracking and context switching weigh heavily on short work. The brief reports it as found.
 
 ### Why 132 tasks
 

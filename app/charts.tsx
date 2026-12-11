@@ -6,6 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { GroupStats, HeatCell, SprintPoint } from "../lib/analysis";
 import type { Task } from "../lib/types";
+import { fmtDelta, fmtLonger, tookPhrase } from "../lib/format";
 
 // ---------- shared helpers ----------
 
@@ -23,7 +24,7 @@ export function bucket(factor: number) {
 /** Round chart geometry so server and browser math produce identical markup. */
 const px = (v: number) => Math.round(v * 100) / 100;
 
-export const fmtX = (v: number) => `${v.toFixed(2)}×`;
+export { fmtDelta, fmtLonger, tookPhrase };
 /** Hours with at most one decimal: 8h, 9.8h, 59.8h. */
 export const fmtH = (v: number) => `${Math.round(v * 10) / 10}h`;
 export const fmtPct = (v: number) => `${Math.round(v * 100)}%`;
@@ -155,7 +156,7 @@ function TaskTip({ task }: { task: Task }) {
     <>
       <strong>{task.name}</strong>
       <span>
-        {fmtH(task.estimateHours)} estimated → {fmtH(task.trackedHours)} tracked ({fmtX(r)})
+        {fmtH(task.estimateHours)} estimated → {fmtH(task.trackedHours)} tracked ({fmtDelta(r)})
       </span>
       <span className="muted">
         {task.type} · {task.assignee} · Sprint {task.sprint}
@@ -175,10 +176,10 @@ export function BiasBars({ groups, label }: { groups: GroupStats[]; label: (k: s
   return (
     <div className="chart bias">
       <div className="biasAxis" aria-hidden>
-        <span style={{ left: `${pos(0.75)}%` }}>0.75×</span>
-        <span style={{ left: `${one}%` }}>1×</span>
-        <span style={{ left: `${pos(1.5)}%` }}>1.5×</span>
-        <span style={{ left: `${pos(2)}%` }}>2×</span>
+        <span style={{ left: `${pos(0.75)}%` }}>−25%</span>
+        <span style={{ left: `${one}%` }}>0%</span>
+        <span style={{ left: `${pos(1.5)}%` }}>+50%</span>
+        <span style={{ left: `${pos(2)}%` }}>+100%</span>
       </div>
       {groups.map((g) => {
         const p = pos(g.factor);
@@ -187,7 +188,7 @@ export function BiasBars({ groups, label }: { groups: GroupStats[]; label: (k: s
         const tip = (
           <>
             <strong>{label(g.key)}</strong>
-            <span>{fmtX(g.factor)} the estimate on average ({g.count} tasks)</span>
+            <span>Tasks {tookPhrase(g.factor)} on average ({g.count} tasks)</span>
             <span className="muted">
               {fmtH(Math.round(g.estimateHours))} estimated → {fmtH(Math.round(g.trackedHours))} tracked · {fmtPct(g.accurateShare)} within ±20%
             </span>
@@ -210,7 +211,7 @@ export function BiasBars({ groups, label }: { groups: GroupStats[]; label: (k: s
               <span className="biasOne" style={{ left: `${one}%` }} />
               <span className={`biasBar b${bucket(g.factor)} ${g.factor >= 1 ? "right" : "left"}`} style={{ left: `${px(left)}%`, width: `${px(Math.max(width, 0.6))}%` }} />
             </span>
-            <span className="biasValue">{fmtX(g.factor)}</span>
+            <span className="biasValue">{fmtDelta(g.factor)}</span>
           </div>
         );
       })}
@@ -224,35 +225,33 @@ export function BiasBars({ groups, label }: { groups: GroupStats[]; label: (k: s
 export function SprintTrend({ points, retroAfter }: { points: SprintPoint[]; retroAfter: number }) {
   const { show, hide, node } = useTip();
   const W = 640, H = 250, L = 46, R = 16, T = 18, B = 34;
-  // Fit the scale to the data, in quarter steps, always showing the 1× line.
-  const yMin = Math.min(0.9, Math.floor(Math.min(...points.map((p) => p.median)) * 4) / 4);
-  const yMax = Math.max(1.5, Math.ceil(Math.max(...points.map((p) => Math.max(p.p80, p.factor))) * 4) / 4);
-  const yTicks = Array.from({ length: Math.round((yMax - 1) / 0.25) + 1 }, (_, i) => 1 + i * 0.25);
+  // Fit the scale to the data in 5% steps, always showing the "on estimate" line.
+  const yMin = Math.min(1, Math.floor(Math.min(...points.map((p) => p.factor)) * 20) / 20);
+  const yMax = Math.max(1.2, Math.ceil(Math.max(...points.map((p) => p.factor)) * 20) / 20);
+  const yTicks = Array.from({ length: Math.round((yMax - yMin) / 0.1) + 1 }, (_, i) => Math.round((yMin + i * 0.1) * 100) / 100);
   const x = (i: number) => px(L + (i / (points.length - 1)) * (W - L - R));
   const y = (v: number) => px(T + (1 - (Math.min(yMax, Math.max(yMin, v)) - yMin) / (yMax - yMin)) * (H - T - B));
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p.factor)}`).join(" ");
-  const area = `M${x(0)},${y(points[0].p80)} ` + points.map((p, i) => `L${x(i)},${y(p.p80)}`).join(" ") + " " + [...points].reverse().map((p, i) => `L${x(points.length - 1 - i)},${y(p.median)}`).join(" ") + " Z";
   const retroX = (x(retroAfter - 1) + x(retroAfter)) / 2;
   return (
     <div className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Average overrun factor per sprint">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Average overrun per sprint, as a percentage over the estimate">
         {yTicks.map((v) => (
           <g key={v}>
             <line className={v === 1 ? "baseline" : "grid"} x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
-            <text className="tick" x={L - 8} y={y(v) + 4} textAnchor="end">{v.toFixed(2).replace(/0$/, "")}×</text>
+            <text className="tick" x={L - 8} y={y(v) + 4} textAnchor="end">{v === 1 ? "0%" : fmtDelta(v)}</text>
           </g>
         ))}
         <rect className="retroZone" x={retroX} y={T} width={W - R - retroX} height={H - T - B} />
         <line className="retro" x1={retroX} x2={retroX} y1={T - 6} y2={H - B} />
         <text className="annot" x={retroX + 6} y={T + 6}>Estimation retro</text>
-        <path className="trendBand" d={area} />
         <path className="trendLine" d={line} />
         {points.map((p, i) => {
           const tip = (
             <>
               <strong>Sprint {p.sprint}</strong>
-              <span>{fmtX(p.factor)} the estimate on average</span>
-              <span className="muted">median {fmtX(p.median)} · P80 {fmtX(p.p80)} · {fmtPct(p.accurateShare)} within ±20% · {p.count} tasks</span>
+              <span>Tasks {tookPhrase(p.factor)} on average</span>
+              <span className="muted">{fmtPct(p.accurateShare)} finished within ±20% of the estimate · {p.count} tasks</span>
             </>
           );
           return (
@@ -265,8 +264,7 @@ export function SprintTrend({ points, retroAfter }: { points: SprintPoint[]; ret
         })}
       </svg>
       <div className="legend">
-        <span><i className="key line" /> average (geometric mean)</span>
-        <span><i className="key area" /> median to P80, the range a buffer must cover</span>
+        <span><i className="key line" /> how much longer tasks took than estimated, per sprint</span>
       </div>
       {node}
     </div>
@@ -304,7 +302,7 @@ export function Heatmap({ cells, rows, cols, rowLabel, colLabel }: { cells: Heat
             const cell = cells.find((x) => x.row === r && x.col === c)!;
             const tip = cell.factor === null
               ? <><strong>{rowLabel(r)} · {colLabel(c)}</strong><span className="muted">{cell.count} task{cell.count === 1 ? "" : "s"}, too few to judge</span></>
-              : <><strong>{rowLabel(r)} · {colLabel(c)}</strong><span>{fmtX(cell.factor)} the estimate across {cell.count} tasks</span></>;
+              : <><strong>{rowLabel(r)} · {colLabel(c)}</strong><span>Tasks {tookPhrase(cell.factor)} ({cell.count} tasks)</span></>;
             return (
               <span
                 key={c}
@@ -315,7 +313,7 @@ export function Heatmap({ cells, rows, cols, rowLabel, colLabel }: { cells: Heat
                 onMouseLeave={hide}
                 onBlur={hide}
               >
-                {cell.factor === null ? "·" : cell.factor.toFixed(2)}
+                {cell.factor === null ? "·" : fmtDelta(cell.factor)}
               </span>
             );
           })}

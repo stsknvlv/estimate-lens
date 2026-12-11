@@ -6,6 +6,7 @@
 // template below, which is the fallback when no API key is set.
 
 import { geoMean, groupBy, recommend, sprintTrend, stats, type GroupStats } from "./analysis";
+import { addPercent, fmtLonger, tookPhrase } from "./format";
 import type { Dataset } from "./types";
 
 export interface Finding {
@@ -26,7 +27,6 @@ export interface Insights {
 }
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
-const times = (v: number) => `${v.toFixed(2)}×`;
 
 export function buildFacts(data: Dataset) {
   const { tasks } = data;
@@ -52,7 +52,7 @@ export function buildFacts(data: Dataset) {
 export type Facts = ReturnType<typeof buildFacts>;
 
 function ruleNote(g: GroupStats) {
-  if (g.spread > 2) return "High variance: split the task or add a spike first.";
+  if (g.spread > 2) return "Results vary a lot: split the task or run a spike first.";
   if (g.median < 0.97) return "Estimates are padded; trim them.";
   if (g.median <= 1.05) return "Estimates are on target; keep doing what you do.";
   return "Consistently underestimated.";
@@ -66,21 +66,22 @@ export function templateInsights(f: Facts, generatedAt: string): Insights {
   const people = f.byPerson;
   const optimist = people[0];
   const cautious = people[people.length - 1];
+  const wt = recommend(worstType);
 
   const findings: Finding[] = [
     {
       tone: "overrun",
       title: `${cap(worstType.key)} work is the biggest blind spot`,
-      body: `${cap(worstType.key)} tasks took ${times(worstType.factor)} their estimate on average and only ${pct(worstType.accurateShare)} landed within ±20%. The spread is wide (P80 is ${times(worstType.p80)}), so a single multiplier will not fix them on its own.`,
-      action: `Multiply ${worstType.key} estimates by ${recommend(worstType).multiplier.toFixed(2)} and run a short spike before committing to anything over 8h.`,
+      body: `${cap(worstType.key)} tasks ${tookPhrase(worstType.factor)} on average, and only ${pct(worstType.accurateShare)} landed within ±20% of the estimate. Results vary a lot, so one fixed markup will not fully cover them.`,
+      action: `Add ${addPercent(wt.multiplier)}% to ${worstType.key} estimates and run a short spike before committing to anything over 8h.`,
     },
   ];
   if (legacy)
     findings.push({
       tone: "overrun",
       title: "Legacy code hides extra work",
-      body: `Tasks tagged #legacy ran at ${times(legacy.factor)} the estimate across ${legacy.count} tasks. Most of the extra time goes on understanding old code before changing it.`,
-      action: `Add ${pct(recommend(legacy).multiplier - 1)} to anything that touches legacy modules, or budget a separate investigation subtask.`,
+      body: `Tasks tagged #legacy ${tookPhrase(legacy.factor)} across ${legacy.count} tasks. Most of the extra time goes on understanding old code before changing it.`,
+      action: `Add ${addPercent(recommend(legacy).multiplier)}% to anything that touches legacy modules, or budget a separate investigation subtask.`,
     });
   const worstSize = f.bySize[0];
   const bestSize = f.bySize[f.bySize.length - 1];
@@ -89,7 +90,7 @@ export function templateInsights(f: Facts, generatedAt: string): Insights {
     findings.push({
       tone: "overrun",
       title: isLarge ? "Big tasks drift the most" : "Small tasks slip more than expected",
-      body: `${worstSize.key} tasks ran ${pct(worstSize.factor - 1)} over on average, versus ${pct(bestSize.factor - 1)} for ${bestSize.key.split(" ")[0].toLowerCase()} ones.`,
+      body: `${worstSize.key} tasks ${tookPhrase(worstSize.factor)}, versus ${bestSize.key.split(" ")[0].toLowerCase()} tasks at ${fmtLonger(bestSize.factor)}.`,
       action: isLarge
         ? "Split anything over 8h before the sprint starts; the pieces are estimated more honestly."
         : "Stop estimating anything below an hour; give small tasks a 1–2h floor to cover review and context switching.",
@@ -97,35 +98,41 @@ export function templateInsights(f: Facts, generatedAt: string): Insights {
   }
   if (paddedType.factor < 0.97)
     findings.push({
-    tone: "padding",
-    title: `${cap(paddedType.key)} estimates are padded`,
-    body: `${cap(paddedType.key)} tasks finished at ${times(paddedType.factor)} the estimate. That spare time is invisible capacity the plan does not use.`,
-    action: `Trim ${paddedType.key} estimates by about ${pct(1 - recommend(paddedType).multiplier)} or pull in an extra item each sprint.`,
-  });
+      tone: "padding",
+      title: `${cap(paddedType.key)} estimates are padded`,
+      body: `${cap(paddedType.key)} tasks finished ${fmtLonger(paddedType.factor)} than estimated. That spare time is capacity the plan does not use.`,
+      action: `Trim ${paddedType.key} estimates by about ${-addPercent(recommend(paddedType).multiplier)}% or pull in an extra item each sprint.`,
+    });
   findings.push({
     tone: "overrun",
-    title: "Bias is personal, not just per task type",
-    body: `${optimist.key} runs at ${times(optimist.factor)} while ${cautious.key} runs at ${times(cautious.factor)}. Part of that is task mix: the people who pick up integrations and legacy bugs overrun more.`,
+    title: "Estimating habits differ by person",
+    body: `${optimist.key}'s tasks ${tookPhrase(optimist.factor)}, while ${cautious.key}'s ${tookPhrase(cautious.factor)}. Part of that is task mix: the people who pick up integrations and legacy bugs overrun more.`,
     action: "Use planning poker for tasks over 4h so optimistic and cautious estimates meet in the middle.",
   });
   findings.push({
     tone: "good",
     title: "The estimation retro worked",
-    body: `In the first ${Math.floor(f.sprintCount / 2)} sprints work took ${times(f.earlyFactor)} the estimate; since then it has been ${times(f.lateFactor)}. Accurate estimates rose from ${pct(f.earlyAccuracy)} to ${pct(f.lateAccuracy)}.`,
+    body: `In the first ${Math.floor(f.sprintCount / 2)} sprints tasks ${tookPhrase(f.earlyFactor)}; since then ${tookPhrase(f.lateFactor)}. Tasks finishing within ±20% of the estimate rose from ${pct(f.earlyAccuracy)} to ${pct(f.lateAccuracy)}.`,
     action: "Keep re-estimating in planning and review this dashboard at each retro.",
   });
 
   return {
     source: "template",
     generatedAt,
-    headline: `Work takes ${times(f.overall.factor)} the estimate`,
-    summary: `Across ${f.taskCount} closed tasks in ${f.sprintCount} sprints, ${f.team} tracked ${Math.round(f.overall.trackedHours)}h against ${Math.round(f.overall.estimateHours)}h estimated. The overrun is concentrated in a few places: ${worstType.key} work, legacy code and ${worstSize.key.split(" ")[0].toLowerCase()} tasks. Accuracy has improved since the mid-project retro.`,
+    headline: overallHeadline(f.overall.factor),
+    summary: `Across ${f.taskCount} closed tasks in ${f.sprintCount} sprints, ${f.team} tracked ${Math.round(f.overall.trackedHours)}h against ${Math.round(f.overall.estimateHours)}h estimated. The overrun is concentrated in a few places: ${worstType.key} work, legacy code and ${worstSize.key.split(" ")[0].toLowerCase()} tasks. Estimates have improved since the mid-project retro.`,
     findings,
     rules: f.byType.map((g) => {
       const r = recommend(g);
       return { key: g.key, multiplier: r.multiplier, buffer: r.buffer, note: ruleNote(g) };
     }),
   };
+}
+
+/** "Tasks take 20% longer than planned." */
+export function overallHeadline(factor: number) {
+  const n = Math.round((factor - 1) * 100);
+  return n === 0 ? "Tasks take as long as planned" : n > 0 ? `Tasks take ${n}% longer than planned` : `Tasks take ${-n}% less time than planned`;
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

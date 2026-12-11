@@ -29,7 +29,7 @@ Write 6 findings, one each about: the worst task type, the #legacy tag, task siz
 the most padded task type (factor below 1), the spread between people, and the trend after the retro.
 
 Rules:
-- Say "took 1.66× the estimate" or "ran 66% over". Never write "factor", "accurate share", "spread", "P80" or other field names.
+- The reader is a project manager, not an analyst. Express every ratio as a percentage: a factor of 1.66 is "took 66% longer than estimated", 0.82 is "finished 18% faster than estimated". Never write "×", "factor", "accurate share", "spread", "P80", "median" or other field names.
 - Write shares as percentages (0.35 -> 35%). Call accurate tasks "within ±20% of the estimate", never "within bounds" or "accurate bounds".
 - Titles: a plain claim of 3 to 7 words in sentence case (only the first word capitalised). Bodies: 1 or 2 short sentences with the key numbers.
   Actions: 1 concrete sentence the team can do next sprint.

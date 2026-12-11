@@ -27,10 +27,10 @@ export default function OpengraphImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.02, letterSpacing: -3, display: "flex", flexWrap: "wrap" }}>
-              <span style={{ marginRight: 18 }}>Work takes</span><span style={{ color: "#c0392b", marginRight: 18 }}>{`${s.factor.toFixed(2)}×`}</span><span>the estimate.</span>
+              <span style={{ marginRight: 18 }}>Tasks take</span><span style={{ color: "#c0392b", marginRight: 18 }}>{`${Math.round((s.factor - 1) * 100)}% longer`}</span><span>than planned.</span>
             </div>
             <div style={{ fontSize: 28, color: "#69655d", marginTop: 20 }}>
-              Estimation accuracy, correction factors and buffers for a ClickUp team.
+              See how long ClickUp tasks really take compared with the estimate, and how much to add next time.
             </div>
           </div>
           <div style={{ fontSize: 22, color: "#69655d", display: "flex" }}>{`${tasks.length} closed tasks · 8 sprints · demo data`}</div>
@@ -41,12 +41,12 @@ export default function OpengraphImage() {
               <div style={{ width: 120, display: "flex" }}>{b.label}</div>
               <div style={{ display: "flex", width: 220, height: 26 }}>
                 <div style={{ width: 70, display: "flex", justifyContent: "flex-end" }}>
-                  {b.v < 1 && <div style={{ width: (1 - b.v) * 300, height: 26, background: "#2f7fd9", borderRadius: "5px 0 0 5px" }} />}
+                  {b.v < 1 && <div style={{ width: (1 - b.v) * 150, height: 26, background: "#2f7fd9", borderRadius: "5px 0 0 5px" }} />}
                 </div>
                 <div style={{ width: 3, height: 34, marginTop: -4, background: "#c9c4b9" }} />
-                {b.v >= 1 && <div style={{ width: Math.max(4, (b.v - 1) * 220), height: 26, background: b.v > 1.45 ? "#e0604a" : "#f19a83", borderRadius: "0 5px 5px 0" }} />}
+                {b.v >= 1 && <div style={{ width: Math.max(4, (b.v - 1) * 130), height: 26, background: b.v > 1.45 ? "#e0604a" : "#f19a83", borderRadius: "0 5px 5px 0" }} />}
               </div>
-              <div style={{ fontWeight: 700, display: "flex" }}>{b.v.toFixed(2)}×</div>
+              <div style={{ fontWeight: 700, display: "flex" }}>{`${b.v < 1 ? "−" : "+"}${Math.abs(Math.round((b.v - 1) * 100))}%`}</div>
             </div>
           ))}
         </div>

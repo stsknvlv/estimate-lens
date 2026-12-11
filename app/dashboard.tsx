@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Calculator, Clock, Crosshair, Code2, Lightbulb, ListChecks, Sparkles, Target, TrendingDown } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Calculator, Code2, Crosshair, Info, Lightbulb, Sparkles, Target, TrendingDown } from "lucide-react";
 import { biggestMisses, calculate, groupBy, heatmap, sprintTrend, stats, type Dimension } from "../lib/analysis";
+import { addPercent } from "../lib/format";
 import { RETRO_AFTER_SPRINT } from "../lib/generate";
 import type { Insights } from "../lib/insights";
 import { TASK_TYPES, type Dataset, type Task, type TaskType } from "../lib/types";
-import { AccuracyBars, BiasBars, DivergingLegend, EstimateScatter, Heatmap, SprintTrend, bucket, fmtH, fmtPct, fmtX } from "./charts";
+import { AccuracyBars, BiasBars, DivergingLegend, EstimateScatter, Heatmap, SprintTrend, bucket, fmtDelta, fmtH, fmtPct, tookPhrase } from "./charts";
 
 // Set NEXT_PUBLIC_REPO_URL in Vercel to show the source links.
 const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL;
@@ -22,15 +23,15 @@ const RISK_TAGS = ["legacy", "payments", "third-party", "hotfix"];
 
 const typeLabel = (k: string) => TYPE_LABEL[k] ?? k;
 const firstName = (n: string) => n.split(" ")[0];
+const round1 = (v: number) => Math.round(v * 2) / 2;
+const geo = (v: number[]) => Math.exp(v.reduce((s, x) => s + Math.log(x), 0) / v.length);
 
 export default function Dashboard({ data, insights }: { data: Dataset; insights: Insights }) {
   const { tasks } = data;
   const overall = useMemo(() => stats("all", tasks), [tasks]);
   const trend = useMemo(() => sprintTrend(tasks), [tasks]);
-  const before = trend.filter((p) => p.sprint <= RETRO_AFTER_SPRINT);
-  const after = trend.filter((p) => p.sprint > RETRO_AFTER_SPRINT);
-  const accBefore = stats("b", tasks.filter((t) => t.sprint <= RETRO_AFTER_SPRINT));
-  const accAfter = stats("a", tasks.filter((t) => t.sprint > RETRO_AFTER_SPRINT));
+  const before = stats("before", tasks.filter((t) => t.sprint <= RETRO_AFTER_SPRINT));
+  const after = stats("after", tasks.filter((t) => t.sprint > RETRO_AFTER_SPRINT));
 
   const [dim, setDim] = useState<Dimension>("type");
   const groups = useMemo(() => groupBy(tasks, dim), [tasks, dim]);
@@ -43,6 +44,15 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
   const cells = useMemo(() => heatmap(tasks, typesByFactor, peopleByFactor, (t) => t.type, (t) => t.assignee), [tasks]);
 
   const misses = biggestMisses(tasks, 8);
+  const overPct = Math.round((overall.factor - 1) * 100);
+  const unplanned = Math.round(overall.trackedHours - overall.estimateHours);
+
+  // "Three things to know": the worst task type, the riskiest tag, and the trend.
+  const worstType = groupBy(tasks, "type")[0];
+  const worstTag = groupBy(tasks, "tag", 8).find((g) => g.key === "legacy") ?? groupBy(tasks, "tag", 8).find((g) => g.count !== worstType.count);
+  const rule = (key: string) => insights.rules.find((r) => r.key === key);
+  const typeAdd = addPercent(rule(worstType.key)?.multiplier ?? worstType.median);
+  const tagAdd = worstTag ? addPercent(worstTag.median) : 0;
 
   return (
     <div className="page">
@@ -51,7 +61,7 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
           <span className="logo" aria-hidden><Crosshair size={20} /></span>
           <div>
             Estimate Lens
-            <small>estimation accuracy for ClickUp teams</small>
+            <small>how long tasks really take vs. how long you said</small>
           </div>
         </div>
         <div className="topMeta">
@@ -61,219 +71,273 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
       </header>
 
       <main className="content">
-        {/* ---------- Hero ---------- */}
+        {/* ---------- 1. What it is, and the answer ---------- */}
         <section className="hero">
           <div className="heroText">
-            <p className="eyebrow">{data.team} · {data.workspace} · {tasks.length} closed tasks · {trend.length} sprints</p>
+            <p className="eyebrow">Demo · {data.team}, a fictional team · {tasks.length} closed ClickUp tasks · {trend.length} sprints</p>
             <h1>
-              Work takes <em>{fmtX(overall.factor)}</em> the estimate.
+              Tasks take <em>{overPct}% longer</em> than planned.
             </h1>
-            <p className="lede">{insights.summary}</p>
+            <p className="lede">
+              Estimate Lens compares how long ClickUp tasks were <strong>estimated</strong> to take with how long they <strong>really took</strong>,
+              finds where the team misjudges, and tells you how much to add to the next estimate.
+            </p>
           </div>
-          <div className="hoursCompare" aria-label="Estimated versus tracked hours">
-            <HoursBar label="Estimated" hours={overall.estimateHours} max={overall.trackedHours} kind="est" />
-            <HoursBar label="Tracked" hours={overall.trackedHours} max={overall.trackedHours} kind="tracked" />
+          <div className="hoursCompare" aria-label="Planned versus actual hours">
+            <HoursBar label="Planned" hours={overall.estimateHours} max={overall.trackedHours} kind="est" />
+            <HoursBar label="Actually took" hours={overall.trackedHours} max={overall.trackedHours} kind="tracked" />
             <p>
-              <strong>{fmtH(Math.round(overall.trackedHours - overall.estimateHours))}</strong> nobody planned for, about{" "}
-              {Math.round((overall.trackedHours - overall.estimateHours) / 6)} person-days at 6 focused hours a day.
+              <strong>{unplanned}h</strong> nobody planned for, about {Math.round(unplanned / 6)} working days of one person.
             </p>
           </div>
         </section>
 
-        <section className="stats">
-          <Stat icon={<Target size={16} />} label="Within ±20% of estimate" value={fmtPct(overall.accurateShare)} note={`${Math.round(overall.accurateShare * tasks.length)} of ${tasks.length} tasks`} />
-          <Stat icon={<ArrowUpRight size={16} />} label="Took over 20% longer" value={fmtPct(overall.overrunShare)} note="the tasks that break sprint plans" tone="over" />
-          <Stat icon={<Clock size={16} />} label="Safe planning factor (P80)" value={fmtX(overall.p80)} note="covers 4 of 5 tasks" />
+        <section className="stats three">
+          <Stat icon={<Target size={16} />} label="Finished close to plan" value={fmtPct(overall.accurateShare)} note={`within ±20% of the estimate · ${Math.round(overall.accurateShare * tasks.length)} of ${tasks.length} tasks`} />
+          <Stat icon={<ArrowUpRight size={16} />} label="Took much longer" value={fmtPct(overall.overrunShare)} note="more than 20% over the estimate" tone="over" />
           <Stat
             icon={<TrendingDown size={16} />}
             label="Since the estimation retro"
-            value={`${fmtX(accBefore.factor)} → ${fmtX(accAfter.factor)}`}
-            note={`accuracy ${fmtPct(accBefore.accurateShare)} → ${fmtPct(accAfter.accurateShare)}`}
+            value={`${fmtDelta(before.factor)} → ${fmtDelta(after.factor)}`}
+            note={`average overrun before → after the team's estimation retro (a meeting to improve estimating) in sprint ${RETRO_AFTER_SPRINT}`}
             tone="good"
           />
         </section>
 
-        {/* ---------- Scatter + AI brief ---------- */}
-        <section className="split">
-          <article className="card panel">
-            <div className="panelHead">
-              <div>
-                <h2>Estimate vs actual, every task</h2>
-                <p>Each dot is a closed task. On the diagonal the estimate was exact; the grey band is ±20%.</p>
-              </div>
-            </div>
-            <div className="chips" role="group" aria-label="Highlight a task type">
-              {(["all", ...TASK_TYPES] as const).map((t) => (
-                <button key={t} className={focusType === t ? "on" : ""} onClick={() => setFocusType(t)} aria-pressed={focusType === t}>
-                  {t === "all" ? "All types" : typeLabel(t)}
-                </button>
-              ))}
-            </div>
-            <EstimateScatter tasks={tasks} highlight={highlight} />
-            <div className="legend">
-              <span><i className="key dotKey d1" /> took over 20% longer</span>
-              <span><i className="key dotKey d0" /> within ±20%</span>
-              <span><i className="key dotKey d-1" /> finished over 20% early</span>
-            </div>
-          </article>
-
-          <article className="card panel brief">
-            <div className="panelHead">
-              <div>
-                <h2><Sparkles size={17} /> What the data says</h2>
-                <p>
-                  {insights.source === "gemini"
-                    ? `Written by ${insights.model ?? "Gemini"} from the computed numbers, then saved, so the page makes no AI calls.`
-                    : "Plain-language brief generated from the computed numbers."}
-                </p>
-              </div>
-            </div>
-            <ol className="findings">
-              {insights.findings.map((f) => (
-                <li key={f.title} className={f.tone}>
-                  <h3>{f.title}</h3>
-                  <p>{f.body}</p>
-                  <p className="action"><Lightbulb size={14} /> {f.action}</p>
-                </li>
-              ))}
-            </ol>
-          </article>
+        {/* ---------- 2. Three things to know ---------- */}
+        <section>
+          <h2 className="sectionTitle">Three things to know</h2>
+          <div className="three">
+            <article className="card know over">
+              <small>Biggest blind spot</small>
+              <strong>{typeLabel(worstType.key)}s: {fmtDelta(worstType.factor)}</strong>
+              <p>{typeLabel(worstType.key)} tasks {tookPhrase(worstType.factor)}. Only {fmtPct(worstType.accurateShare)} finished close to plan.</p>
+              <p className="action"><Lightbulb size={14} /> Add about {typeAdd}% to {worstType.key} estimates.</p>
+            </article>
+            {worstTag && (
+              <article className="card know over">
+                <small>Hidden extra work</small>
+                <strong>#{worstTag.key}: {fmtDelta(worstTag.factor)}</strong>
+                <p>Tasks tagged #{worstTag.key} {tookPhrase(worstTag.factor)} ({worstTag.count} tasks).</p>
+                <p className="action"><Lightbulb size={14} /> Add about {tagAdd}% when a task touches {worstTag.key} work.</p>
+              </article>
+            )}
+            <article className="card know good">
+              <small>It is getting better</small>
+              <strong>{fmtDelta(before.factor)} → {fmtDelta(after.factor)}</strong>
+              <p>After the estimation retro, tasks finishing close to plan rose from {fmtPct(before.accurateShare)} to {fmtPct(after.accurateShare)}.</p>
+              <p className="action"><Lightbulb size={14} /> Keep re-estimating in planning.</p>
+            </article>
+          </div>
         </section>
 
-        {/* ---------- Bias by dimension + trend ---------- */}
-        <section className="split even">
-          <article className="card panel">
-            <div className="panelHead">
-              <div>
-                <h2>Who and what overruns</h2>
-                <p>Average tracked ÷ estimated time per group. Right of the 1× line means it took longer.</p>
-              </div>
-            </div>
-            <div className="tabs" role="tablist">
-              {DIMENSIONS.map((d) => (
-                <button key={d.id} role="tab" aria-selected={dim === d.id} className={dim === d.id ? "on" : ""} onClick={() => setDim(d.id)}>
-                  {d.label}
-                </button>
-              ))}
-            </div>
-            <BiasBars groups={groups} label={(k) => (dim === "type" ? typeLabel(k) : dim === "tag" ? `#${k}` : k)} />
-            <DivergingLegend />
-          </article>
-
-          <article className="card panel">
-            <div className="panelHead">
-              <div>
-                <h2>Trend over sprints</h2>
-                <p>
-                  Overrun fell from {fmtX(geo(before.map((p) => p.factor)))} to {fmtX(geo(after.map((p) => p.factor)))} after the retro
-                  at the end of sprint {RETRO_AFTER_SPRINT}.
-                </p>
-              </div>
-            </div>
-            <SprintTrend points={trend} retroAfter={RETRO_AFTER_SPRINT} />
-            <h3 className="subhead">Share of tasks within ±20%</h3>
-            <AccuracyBars points={trend} retroAfter={RETRO_AFTER_SPRINT} />
-          </article>
-        </section>
-
-        {/* ---------- Heatmap + rules ---------- */}
-        <section className="split even">
-          <article className="card panel">
-            <div className="panelHead">
-              <div>
-                <h2>Task type × person</h2>
-                <p>Where a habit and a kind of work meet. Cells with fewer than 3 tasks are left blank.</p>
-              </div>
-            </div>
-            <div className="heatScroll"><Heatmap cells={cells} rows={typesByFactor} cols={peopleByFactor} rowLabel={typeLabel} colLabel={firstName} /></div>
-            <DivergingLegend />
-          </article>
-
-          <article className="card panel">
-            <div className="panelHead">
-              <div>
-                <h2><ListChecks size={17} /> Correction rules</h2>
-                <p>Multiply a raw estimate to get the likely time, then add the buffer to cover 4 of 5 tasks.</p>
-              </div>
-            </div>
-            <div className="tableWrap">
-              <table className="rules">
-                <thead>
-                  <tr><th>Task type</th><th>Multiply by</th><th>+ Buffer</th><th>Why</th></tr>
-                </thead>
-                <tbody>
-                  {insights.rules.map((r) => (
-                    <tr key={r.key}>
-                      <td><span className={`typeDot b${bucket(r.multiplier)}`} />{typeLabel(r.key)}</td>
-                      <td className="num">{fmtX(r.multiplier)}</td>
-                      <td className="num">+{fmtPct(r.buffer)}</td>
-                      <td className="muted">{r.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </article>
-        </section>
-
-        {/* ---------- Calculator ---------- */}
+        {/* ---------- 3. Calculator ---------- */}
         <EstimateCalculator tasks={tasks} people={data.people} />
 
-        {/* ---------- Misses ---------- */}
+        {/* ---------- 4. Trend ---------- */}
         <section className="card panel">
           <div className="panelHead">
             <div>
-              <h2>Biggest misses</h2>
-              <p>The tasks that overran by the most hours. Worth a look in the next retro.</p>
+              <h2>Is the team getting better?</h2>
+              <p>
+                Average overrun fell from {fmtDelta(geo(trend.filter((p) => p.sprint <= RETRO_AFTER_SPRINT).map((p) => p.factor)))} to{" "}
+                {fmtDelta(geo(trend.filter((p) => p.sprint > RETRO_AFTER_SPRINT).map((p) => p.factor)))} after the retro at the end of sprint {RETRO_AFTER_SPRINT}.
+              </p>
             </div>
           </div>
-          <div className="tableWrap missTable">
-            <table>
-              <thead>
-                <tr><th>Task</th><th>Type</th><th>Owner</th><th>Sprint</th><th className="num">Estimate</th><th className="num">Tracked</th><th className="num">Over</th></tr>
-              </thead>
-              <tbody>
-                {misses.map(({ task, ratio, overHours }) => (
-                  <tr key={task.id}>
-                    <td>
-                      {task.url ? <a href={task.url} target="_blank" rel="noreferrer">{task.name}</a> : task.name}
-                      <small>{task.tags.map((t) => `#${t}`).join(" ")}</small>
-                    </td>
-                    <td>{typeLabel(task.type)}</td>
-                    <td>{task.assignee}</td>
-                    <td>{task.sprint}</td>
-                    <td className="num">{fmtH(task.estimateHours)}</td>
-                    <td className="num">{fmtH(task.trackedHours)}</td>
-                    <td className="num over">+{fmtH(overHours)} <small>{fmtX(ratio)}</small></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ul className="missCards">
-            {misses.map(({ task, ratio, overHours }) => (
-              <li key={task.id}>
-                <div className="missTop">
-                  <strong>{task.name}</strong>
-                  <span className="over">+{fmtH(overHours)}</span>
-                </div>
-                <small>
-                  {typeLabel(task.type)} · {task.assignee} · Sprint {task.sprint}
-                </small>
-                <small>
-                  {fmtH(task.estimateHours)} estimated → {fmtH(task.trackedHours)} tracked ({fmtX(ratio)})
-                </small>
-              </li>
-            ))}
-          </ul>
+          <HowTo>The line shows how much longer tasks took than estimated in each sprint. Lower is better; 0% means estimates were exact on average.</HowTo>
+          <SprintTrend points={trend} retroAfter={RETRO_AFTER_SPRINT} />
+          <h3 className="subhead">Tasks that finished close to plan (within ±20%), per sprint</h3>
+          <AccuracyBars points={trend} retroAfter={RETRO_AFTER_SPRINT} />
         </section>
+
+        {/* ---------- 5. Details ---------- */}
+        <details className="details">
+          <summary>
+            <span>Detailed analysis</span>
+            <small>every task plotted, breakdowns, heatmap, correction rules, biggest misses, the full written review</small>
+          </summary>
+
+          <div className="detailsBody">
+            <section className="split">
+              <article className="card panel">
+                <div className="panelHead">
+                  <div>
+                    <h2>Estimate vs actual, every task</h2>
+                  </div>
+                </div>
+                <HowTo>
+                  Each dot is one closed task. Horizontal: what the team estimated. Vertical: what it really took. Dots above the dashed line took longer than
+                  estimated; dots below finished early. Both scales are logarithmic, so small and big tasks fit on one chart.
+                </HowTo>
+                <div className="chips" role="group" aria-label="Highlight a task type">
+                  {(["all", ...TASK_TYPES] as const).map((t) => (
+                    <button key={t} className={focusType === t ? "on" : ""} onClick={() => setFocusType(t)} aria-pressed={focusType === t}>
+                      {t === "all" ? "All types" : typeLabel(t)}
+                    </button>
+                  ))}
+                </div>
+                <EstimateScatter tasks={tasks} highlight={highlight} />
+                <div className="legend">
+                  <span><i className="key dotKey d1" /> took over 20% longer</span>
+                  <span><i className="key dotKey d0" /> within ±20%</span>
+                  <span><i className="key dotKey d-1" /> finished over 20% early</span>
+                </div>
+              </article>
+
+              <article className="card panel brief">
+                <div className="panelHead">
+                  <div>
+                    <h2><Sparkles size={17} /> The full written review</h2>
+                    <p>
+                      {insights.source === "gemini"
+                        ? `Written by ${insights.model ?? "Gemini"} from the computed numbers, then saved, so the page makes no AI calls.`
+                        : "Plain-language review generated from the computed numbers."}
+                    </p>
+                  </div>
+                </div>
+                <ol className="findings">
+                  {insights.findings.map((f) => (
+                    <li key={f.title} className={f.tone}>
+                      <h3>{f.title}</h3>
+                      <p>{f.body}</p>
+                      <p className="action"><Lightbulb size={14} /> {f.action}</p>
+                    </li>
+                  ))}
+                </ol>
+              </article>
+            </section>
+
+            <section className="split even">
+              <article className="card panel">
+                <div className="panelHead">
+                  <div>
+                    <h2>Who and what runs over</h2>
+                  </div>
+                </div>
+                <HowTo>Each bar is a group of tasks. A bar to the right of 0% means those tasks took longer than estimated; to the left, they finished early.</HowTo>
+                <div className="tabs" role="tablist">
+                  {DIMENSIONS.map((d) => (
+                    <button key={d.id} role="tab" aria-selected={dim === d.id} className={dim === d.id ? "on" : ""} onClick={() => setDim(d.id)}>
+                      {d.label}
+                    </button>
+                  ))}
+                </div>
+                <BiasBars groups={groups} label={(k) => (dim === "type" ? typeLabel(k) : dim === "tag" ? `#${k}` : k)} />
+                <DivergingLegend />
+              </article>
+
+              <article className="card panel">
+                <div className="panelHead">
+                  <div>
+                    <h2>Task type × person</h2>
+                  </div>
+                </div>
+                <HowTo>Where one person's habits meet one kind of work. Red: those tasks took longer than estimated. Blue: faster. Blank: fewer than 3 tasks.</HowTo>
+                <div className="heatScroll">
+                  <Heatmap cells={cells} rows={typesByFactor} cols={peopleByFactor} rowLabel={typeLabel} colLabel={firstName} />
+                </div>
+                <DivergingLegend />
+              </article>
+            </section>
+
+            <section className="card panel">
+              <div className="panelHead">
+                <div>
+                  <h2>What to plan when you estimate 8 hours</h2>
+                </div>
+              </div>
+              <HowTo>
+                The correction for each kind of task, as a worked example. "Plan for" is the most likely time; "Safe to promise" is the time you will beat four times out of five.
+              </HowTo>
+              <div className="tableWrap">
+                <table className="rules">
+                  <thead>
+                    <tr><th>Task type</th><th className="num">Plan for</th><th className="num">Safe to promise</th><th>Note</th></tr>
+                  </thead>
+                  <tbody>
+                    {insights.rules.map((r) => (
+                      <tr key={r.key}>
+                        <td><span className={`typeDot b${bucket(r.multiplier)}`} />{typeLabel(r.key)}</td>
+                        <td className="num">{fmtH(round1(8 * r.multiplier))}</td>
+                        <td className="num">{fmtH(round1(8 * r.multiplier * (1 + r.buffer)))}</td>
+                        <td className="muted">{r.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section className="card panel">
+              <div className="panelHead">
+                <div>
+                  <h2>Biggest misses</h2>
+                </div>
+              </div>
+              <HowTo>The tasks that took the most extra hours compared with the estimate. Worth a look in the next retro.</HowTo>
+              <div className="tableWrap missTable">
+                <table>
+                  <thead>
+                    <tr><th>Task</th><th>Type</th><th>Owner</th><th>Sprint</th><th className="num">Estimated</th><th className="num">Took</th><th className="num">Extra</th></tr>
+                  </thead>
+                  <tbody>
+                    {misses.map(({ task, ratio, overHours }) => (
+                      <tr key={task.id}>
+                        <td>
+                          {task.url ? <a href={task.url} target="_blank" rel="noreferrer">{task.name}</a> : task.name}
+                          <small>{task.tags.map((t) => `#${t}`).join(" ")}</small>
+                        </td>
+                        <td>{typeLabel(task.type)}</td>
+                        <td>{task.assignee}</td>
+                        <td>{task.sprint}</td>
+                        <td className="num">{fmtH(task.estimateHours)}</td>
+                        <td className="num">{fmtH(task.trackedHours)}</td>
+                        <td className="num over">+{fmtH(overHours)} <small>{fmtDelta(ratio)}</small></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <ul className="missCards">
+                {misses.map(({ task, ratio, overHours }) => (
+                  <li key={task.id}>
+                    <div className="missTop">
+                      <strong>{task.name}</strong>
+                      <span className="over">+{fmtH(overHours)}</span>
+                    </div>
+                    <small>
+                      {typeLabel(task.type)} · {task.assignee} · Sprint {task.sprint}
+                    </small>
+                    <small>
+                      {fmtH(task.estimateHours)} estimated → {fmtH(task.trackedHours)} tracked ({fmtDelta(ratio)})
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="card panel howCalc">
+              <h2>How it is calculated</h2>
+              <p>
+                For every closed task: tracked time ÷ estimated time. A group's average is the <em>geometric mean</em> of those ratios, so a task that took twice as long
+                and one that took half as long cancel out instead of skewing the result. "Close to plan" means within ±20% of the estimate.
+              </p>
+              <p>
+                "Most likely" is the group's median overrun; "safe to promise" adds the gap up to the 80th percentile, so it covers four tasks out of five. The calculator reads the
+                bias from the sprints after the retro and the spread from all sprints, and shrinks person and tag adjustments towards zero when a group has few tasks.
+                The AI only writes the explanations; every number comes from this calculation and is checked against it before the text is saved.
+              </p>
+            </section>
+          </div>
+        </details>
 
         <footer className="foot">
           <p>
             {data.source === "clickup"
               ? "Data: a snapshot of closed tasks pulled from a ClickUp workspace through the ClickUp API."
               : "Data: a synthetic, fictional ClickUp team generated with a fixed seed; people and product are made up. The same 132 tasks live in a ClickUp workspace, and importing them through the ClickUp API reproduces this dataset exactly."}{" "}
-            Time is ClickUp&apos;s time estimate vs tracked time. Averages are geometric means of tracked ÷ estimated.
+            Time is ClickUp&apos;s time estimate vs tracked time.
           </p>
           {REPO_URL && <a href={REPO_URL} target="_blank" rel="noreferrer">How it works →</a>}
         </footer>
@@ -282,7 +346,14 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
   );
 }
 
-const geo = (v: number[]) => Math.exp(v.reduce((s, x) => s + Math.log(x), 0) / v.length);
+/** A one-line "how to read this" caption under a chart title. */
+function HowTo({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="howto">
+      <Info size={14} aria-hidden /> <span>{children}</span>
+    </p>
+  );
+}
 
 function Stat({ icon, label, value, note, tone }: { icon: React.ReactNode; label: string; value: string; note: string; tone?: "over" | "good" }) {
   return (
@@ -321,18 +392,18 @@ function EstimateCalculator({ tasks, people }: { tasks: Task[]; people: string[]
     <section className="card panel calc">
       <div className="panelHead">
         <div>
-          <h2><Calculator size={17} /> Estimate calculator</h2>
-          <p>Enter a raw estimate. The bias comes from sprints {RETRO_AFTER_SPRINT + 1}–{RETRO_AFTER_SPRINT + 4}, so it reflects how the team estimates now; the safe figure uses the spread across all sprints.</p>
+          <h2><Calculator size={17} /> Plan your next task</h2>
+          <p>Say what you would normally estimate. Estimate Lens shows how long it will likely take, based on how this team really performed.</p>
         </div>
       </div>
       <div className="calcGrid">
         <div className="calcInputs">
           <label className="field">
-            <span>Raw estimate: <strong>{fmtH(hours)}</strong></span>
-            <input type="range" min={1} max={40} step={1} value={hours} onChange={(e) => setHours(Number(e.target.value))} aria-label="Raw estimate in hours" />
+            <span>Your estimate: <strong>{fmtH(hours)}</strong></span>
+            <input type="range" min={1} max={40} step={1} value={hours} onChange={(e) => setHours(Number(e.target.value))} aria-label="Your estimate in hours" />
           </label>
           <div className="field">
-            <span>Task type</span>
+            <span>What kind of task?</span>
             <div className="chips">
               {TASK_TYPES.map((t) => (
                 <button key={t} className={type === t ? "on" : ""} aria-pressed={type === t} onClick={() => setType(t)}>{typeLabel(t)}</button>
@@ -340,16 +411,16 @@ function EstimateCalculator({ tasks, people }: { tasks: Task[]; people: string[]
             </div>
           </div>
           <div className="field">
-            <span>Owner (optional)</span>
+            <span>Who will do it? (optional)</span>
             <div className="chips">
-              <button className={person === "" ? "on" : ""} aria-pressed={person === ""} onClick={() => setPerson("")}>Not assigned</button>
+              <button className={person === "" ? "on" : ""} aria-pressed={person === ""} onClick={() => setPerson("")}>Not decided</button>
               {people.map((p) => (
                 <button key={p} className={person === p ? "on" : ""} aria-pressed={person === p} onClick={() => setPerson(p)}>{firstName(p)}</button>
               ))}
             </div>
           </div>
           <div className="field">
-            <span>Risk tags</span>
+            <span>Anything risky?</span>
             <div className="chips">
               {RISK_TAGS.map((t) => (
                 <button key={t} className={tags.includes(t) ? "on" : ""} aria-pressed={tags.includes(t)} onClick={() => toggleTag(t)}>#{t}</button>
@@ -360,32 +431,36 @@ function EstimateCalculator({ tasks, people }: { tasks: Task[]; people: string[]
 
         <div className="calcResult" aria-live="polite">
           <div className="resultNumbers">
-            <div><small>Likely (P50)</small><strong>{fmtH(round1(result.expected))}</strong></div>
-            <div className="safe"><small>Commit to (P80)</small><strong>{fmtH(round1(result.safe))}</strong></div>
+            <div><small>Most likely</small><strong>{fmtH(round1(result.expected))}</strong></div>
+            <div className="safe"><small>Safe to promise</small><strong>{fmtH(round1(result.safe))}</strong></div>
           </div>
+          <p className="resultNote">
+            You said {fmtH(hours)}. Expect about <strong>{fmtH(round1(result.expected))}</strong> ({fmtDelta(result.multiplier)}); promise <strong>{fmtH(round1(result.safe))}</strong> to be right four times out of five.
+          </p>
           <div className="ruler">
-            <RulerBar label="Your estimate" value={hours} max={max} kind="est" />
-            <RulerBar label="Likely" value={result.expected} max={max} kind="likely" />
+            <RulerBar label="You said" value={hours} max={max} kind="est" />
+            <RulerBar label="Most likely" value={result.expected} max={max} kind="likely" />
             <RulerBar label="Safe" value={result.safe} max={max} kind="safe" />
           </div>
-          <ul className="steps">
-            {result.steps.map((s) => (
-              <li key={s.label}>
-                <span>{s.label}</span>
-                <span className={s.factor > 1.02 ? "over" : s.factor < 0.98 ? "early" : ""}>
-                  {s.factor >= 1 ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} />} {fmtX(s.factor)}
-                </span>
-              </li>
-            ))}
-            <li className="total"><span>Combined multiplier</span><span>{fmtX(result.multiplier)}</span></li>
-          </ul>
+          <details className="why">
+            <summary>Why these numbers?</summary>
+            <ul className="steps">
+              {result.steps.map((s) => (
+                <li key={s.label}>
+                  <span>{s.label}</span>
+                  <span className={s.factor > 1.02 ? "over" : s.factor < 0.98 ? "early" : ""}>
+                    {s.factor >= 1 ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} />} {fmtDelta(s.factor)}
+                  </span>
+                </li>
+              ))}
+              <li className="total"><span>Together</span><span>{fmtDelta(result.multiplier)}</span></li>
+            </ul>
+          </details>
         </div>
       </div>
     </section>
   );
 }
-
-const round1 = (v: number) => Math.round(v * 2) / 2;
 
 function RulerBar({ label, value, max, kind }: { label: string; value: number; max: number; kind: string }) {
   return (
