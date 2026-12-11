@@ -307,7 +307,7 @@ input[type="range"] { width: 100%; accent-color: var(--tracked); }
 }
 
 /* ---------- plain-language layout ---------- */
-.stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .lede strong { color: var(--ink); font-weight: 650; }
 .sectionTitle { font-size: 19px; letter-spacing: -0.02em; margin: 6px 0 10px; display: block; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -342,5 +342,5 @@ input[type="range"] { width: 100%; accent-color: var(--tracked); }
 .why .steps { margin-top: 8px; }
 
 @media (max-width: 900px) {
-  .three, .stats.three { grid-template-columns: 1fr; }
+  .three { grid-template-columns: 1fr; }
 }

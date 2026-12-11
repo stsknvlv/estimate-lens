@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Calculator, Code2, Crosshair, Info, Lightbulb, Sparkles, Target, TrendingDown } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Calculator, Code2, Crosshair, Info, Lightbulb, Sparkles, Target } from "lucide-react";
 import { biggestMisses, calculate, groupBy, heatmap, sprintTrend, stats, type Dimension } from "../lib/analysis";
 import { addPercent } from "../lib/format";
 import { RETRO_AFTER_SPRINT } from "../lib/generate";
@@ -50,9 +50,9 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
   // "Three things to know": the worst task type, the riskiest tag, and the trend.
   const worstType = groupBy(tasks, "type")[0];
   const worstTag = groupBy(tasks, "tag", 8).find((g) => g.key === "legacy") ?? groupBy(tasks, "tag", 8).find((g) => g.count !== worstType.count);
-  const rule = (key: string) => insights.rules.find((r) => r.key === key);
-  const typeAdd = addPercent(rule(worstType.key)?.multiplier ?? worstType.median);
-  const tagAdd = worstTag ? addPercent(worstTag.median) : 0;
+  // The advice uses the same figure as the headline number on each card, so the two never disagree.
+  const typeAdd = addPercent(worstType.factor);
+  const tagAdd = worstTag ? addPercent(worstTag.factor) : 0;
 
   return (
     <div className="page">
@@ -92,16 +92,9 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
           </div>
         </section>
 
-        <section className="stats three">
+        <section className="stats two">
           <Stat icon={<Target size={16} />} label="Finished close to plan" value={fmtPct(overall.accurateShare)} note={`within ±20% of the estimate · ${Math.round(overall.accurateShare * tasks.length)} of ${tasks.length} tasks`} />
           <Stat icon={<ArrowUpRight size={16} />} label="Took much longer" value={fmtPct(overall.overrunShare)} note="more than 20% over the estimate" tone="over" />
-          <Stat
-            icon={<TrendingDown size={16} />}
-            label="Since the estimation retro"
-            value={`${fmtDelta(before.factor)} → ${fmtDelta(after.factor)}`}
-            note={`average overrun before → after the team's estimation retro (a meeting to improve estimating) in sprint ${RETRO_AFTER_SPRINT}`}
-            tone="good"
-          />
         </section>
 
         {/* ---------- 2. Three things to know ---------- */}
@@ -125,7 +118,7 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
             <article className="card know good">
               <small>It is getting better</small>
               <strong>{fmtDelta(before.factor)} → {fmtDelta(after.factor)}</strong>
-              <p>After the estimation retro, tasks finishing close to plan rose from {fmtPct(before.accurateShare)} to {fmtPct(after.accurateShare)}.</p>
+              <p>After the team's estimation retro (a meeting to improve how they estimate), tasks finishing close to plan rose from {fmtPct(before.accurateShare)} to {fmtPct(after.accurateShare)}.</p>
               <p className="action"><Lightbulb size={14} /> Keep re-estimating in planning.</p>
             </article>
           </div>

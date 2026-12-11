@@ -100,7 +100,7 @@ export function templateInsights(f: Facts, generatedAt: string): Insights {
     findings.push({
       tone: "padding",
       title: `${cap(paddedType.key)} estimates are padded`,
-      body: `${cap(paddedType.key)} tasks finished ${fmtLonger(paddedType.factor)} than estimated. That spare time is capacity the plan does not use.`,
+      body: `${cap(paddedType.key)} tasks ${tookPhrase(paddedType.factor)}. That spare time is capacity the plan does not use.`,
       action: `Trim ${paddedType.key} estimates by about ${-addPercent(recommend(paddedType).multiplier)}% or pull in an extra item each sprint.`,
     });
   findings.push({
