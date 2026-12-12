@@ -356,3 +356,15 @@ input[type="range"] { width: 100%; accent-color: var(--tracked); }
   .brief > div { border-right: 0; border-bottom: 1px solid var(--line); }
   .brief > div:last-child { border-bottom: 0; }
 }
+
+/* ---------- source picker ---------- */
+.picker { display: inline-flex; align-items: center; gap: 6px; }
+.picker select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; }
+.modalBack { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); display: grid; place-items: center; z-index: 20; padding: 16px; }
+.modal { max-width: 520px; width: 100%; padding: 24px; display: grid; gap: 14px; }
+.modal h2 { font-size: 20px; }
+.pickList { display: grid; gap: 10px; }
+.pickList button { text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.pickList button:hover { border-color: var(--ink); }
+.pickList strong { display: block; font-size: 15px; }
+.skip { justify-self: start; background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; }

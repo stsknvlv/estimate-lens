@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight, Calculator, Code2, Crosshair, Info, Lightbulb, Sparkles, Target } from "lucide-react";
 import { biggestMisses, calculate, groupBy, heatmap, sprintTrend, stats, type Dimension } from "../lib/analysis";
 import { addPercent } from "../lib/format";
@@ -26,8 +26,9 @@ const firstName = (n: string) => n.split(" ")[0];
 const round1 = (v: number) => Math.round(v * 2) / 2;
 const geo = (v: number[]) => Math.exp(v.reduce((s, x) => s + Math.log(x), 0) / v.length);
 
-export default function Dashboard({ data, insights }: { data: Dataset; insights: Insights }) {
+function View({ data, insights, tool, switcher }: { data: Dataset; insights: Insights; tool: "ClickUp" | "Jira"; switcher: ReactNode }) {
   const { tasks } = data;
+  const noun = tool === "Jira" ? "issue" : "task";
   const overall = useMemo(() => stats("all", tasks), [tasks]);
   const trend = useMemo(() => sprintTrend(tasks), [tasks]);
   const before = stats("before", tasks.filter((t) => t.sprint <= RETRO_AFTER_SPRINT));
@@ -65,7 +66,7 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
           </div>
         </div>
         <div className="topMeta">
-          <span className="chip">{data.source === "clickup" ? "Live ClickUp snapshot" : "Demo data"}</span>
+          {switcher}
           {REPO_URL && <a className="ghost" href={REPO_URL} target="_blank" rel="noreferrer"><Code2 size={15} /> Source</a>}
         </div>
       </header>
@@ -80,12 +81,12 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
         {/* ---------- 1. What it is, and the answer ---------- */}
         <section className="hero">
           <div className="heroText">
-            <p className="eyebrow">Demo · {data.team}, a fictional team · {tasks.length} closed ClickUp tasks · {trend.length} sprints</p>
+            <p className="eyebrow">Demo · {data.team}, a fictional team · {tasks.length} closed {tool} {noun}s · {trend.length} sprints</p>
             <h1>
               Tasks take <em>{overPct}% longer</em> than planned.
             </h1>
             <p className="lede">
-              Estimate Lens compares how long ClickUp tasks were <strong>estimated</strong> to take with how long they <strong>really took</strong>,
+              Estimate Lens compares how long {tool} {noun}s were <strong>estimated</strong> to take with how long they <strong>really took</strong>,
               finds where the team misjudges, and tells you how much to add to the next estimate.
             </p>
           </div>
@@ -333,10 +334,12 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
 
         <footer className="foot">
           <p>
-            {data.source === "clickup"
-              ? "Data: a snapshot of closed tasks pulled from a ClickUp workspace through the ClickUp API."
-              : "Data: a synthetic, fictional ClickUp team generated with a fixed seed; people and product are made up. The same 132 tasks live in a ClickUp workspace, and importing them through the ClickUp API reproduces this dataset exactly."}{" "}
-            Time is ClickUp&apos;s time estimate vs tracked time.
+            {tool === "Jira"
+              ? "Data: sample data shaped like a Jira project (issues, original estimate, time spent). It is the same made-up team as the ClickUp version; no Jira workspace is connected."
+              : data.source === "clickup"
+                ? "Data: closed tasks of a fictional team, read back from a demo space in ClickUp through the ClickUp API."
+                : "Data: a synthetic, fictional ClickUp team generated with a fixed seed."}{" "}
+            Time is the {tool} estimate vs tracked time.
           </p>
           {REPO_URL && <a href={REPO_URL} target="_blank" rel="noreferrer">How it works →</a>}
         </footer>
@@ -468,5 +471,64 @@ function RulerBar({ label, value, max, kind }: { label: string; value: number; m
       <span className="hoursTrack"><span className={`hoursFill ${kind}`} style={{ width: `${(value / max) * 100}%` }} /></span>
       <strong>{fmtH(round1(value))}</strong>
     </div>
+  );
+}
+
+// ---------- source picker ----------
+
+export interface Source { id: string; label: string; tool: "ClickUp" | "Jira"; note: string; data: Dataset }
+
+export default function Dashboard({ sources, insights }: { sources: Source[]; insights: Insights }) {
+  const [id, setId] = useState(sources[0].id);
+  const [asking, setAsking] = useState(false);
+
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("source");
+    if (fromUrl && sources.some((s) => s.id === fromUrl)) setId(fromUrl);
+    else if (sources.length > 1 && !sessionStorage.getItem("estimate-lens-source-seen")) setAsking(true);
+  }, [sources]);
+
+  const choose = (next: string) => {
+    setId(next);
+    setAsking(false);
+    sessionStorage.setItem("estimate-lens-source-seen", "1");
+    const url = new URL(window.location.href);
+    url.searchParams.set("source", next);
+    window.history.replaceState(null, "", url);
+  };
+
+  const current = sources.find((s) => s.id === id) ?? sources[0];
+  const switcher = (
+    <label className="chip picker">
+      Tasks from
+      <select value={current.id} onChange={(e) => choose(e.target.value)} aria-label="Tool the tasks come from">
+        {sources.map((s) => (
+          <option key={s.id} value={s.id}>{s.label}</option>
+        ))}
+      </select>
+    </label>
+  );
+
+  return (
+    <>
+      <View key={current.id} data={current.data} insights={insights} tool={current.tool} switcher={switcher} />
+      {asking && (
+        <div className="modalBack" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+          <div className="modal card">
+            <h2 id="pickTitle">Which tool does your team plan work in?</h2>
+            <p>Pick a tool and the demo loads a ready-made fake team from it. Nothing is typed in or sent anywhere, and no real data is shown.</p>
+            <div className="pickList">
+              {sources.map((s) => (
+                <button key={s.id} onClick={() => choose(s.id)}>
+                  <strong>{s.label}</strong>
+                  <small>{s.note}</small>
+                </button>
+              ))}
+            </div>
+            <button className="skip" onClick={() => choose(current.id)}>Skip, show the default</button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

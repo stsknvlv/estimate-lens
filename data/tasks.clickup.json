@@ -1,0 +1,1932 @@
+{
+  "source": "clickup",
+  "team": "Pocketly Mobile",
+  "workspace": "ClickUp workspace",
+  "generatedAt": "2026-12-10",
+  "sprints": [
+    {
+      "number": 1,
+      "name": "Sprint 1",
+      "start": "2026-08-17",
+      "end": "2026-08-21"
+    },
+    {
+      "number": 2,
+      "name": "Sprint 2",
+      "start": "2026-08-31",
+      "end": "2026-08-28"
+    },
+    {
+      "number": 3,
+      "name": "Sprint 3",
+      "start": "2026-09-14",
+      "end": "2026-09-04"
+    },
+    {
+      "number": 4,
+      "name": "Sprint 4",
+      "start": "2026-09-28",
+      "end": "2026-09-11"
+    },
+    {
+      "number": 5,
+      "name": "Sprint 5",
+      "start": "2026-10-12",
+      "end": "2026-09-18"
+    },
+    {
+      "number": 6,
+      "name": "Sprint 6",
+      "start": "2026-10-26",
+      "end": "2026-09-25"
+    },
+    {
+      "number": 7,
+      "name": "Sprint 7",
+      "start": "2026-11-09",
+      "end": "2026-10-02"
+    },
+    {
+      "number": 8,
+      "name": "Sprint 8",
+      "start": "2026-11-23",
+      "end": "2026-10-09"
+    }
+  ],
+  "people": [
+    "Anna Kowalski",
+    "Jonah Reed",
+    "Leo Park",
+    "Maya Chen",
+    "Priya Nair",
+    "Tomás Silva"
+  ],
+  "tasks": [
+    {
+      "id": "1amuyh3vebp",
+      "name": "Biometric unlock",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 1,
+      "estimateHours": 1.5,
+      "trackedHours": 2.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebp"
+    },
+    {
+      "id": "1amuyh3vebh",
+      "name": "Spike: offline-first storage options: follow-up",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 1,
+      "estimateHours": 4,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebh"
+    },
+    {
+      "id": "1amuyh3veb4",
+      "name": "Monthly summary push digest (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 1,
+      "estimateHours": 10,
+      "trackedHours": 9,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veb4"
+    },
+    {
+      "id": "1amuyh3ve9q",
+      "name": "Tidy lint warnings in transactions",
+      "type": "chore",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 1,
+      "estimateHours": 3,
+      "trackedHours": 2.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9q"
+    },
+    {
+      "id": "1amuyh3ve95",
+      "name": "Duplicate transactions after sync (Android)",
+      "type": "bug",
+      "tags": [
+        "api",
+        "legacy"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 1,
+      "estimateHours": 4,
+      "trackedHours": 7.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve95"
+    },
+    {
+      "id": "1amuyh3ve91",
+      "name": "Wrong currency symbol after locale change (iOS)",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 2,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve91"
+    },
+    {
+      "id": "1amuyh3ve8t",
+      "name": "Spike: offline-first storage options (iOS)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 8,
+      "trackedHours": 7,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8t"
+    },
+    {
+      "id": "1amuyh3ve8n",
+      "name": "Keyboard covers amount field on small screens",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 1,
+      "estimateHours": 0.5,
+      "trackedHours": 1,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8n"
+    },
+    {
+      "id": "1amuyh3ve8k",
+      "name": "Upgrade React Native to latest minor (iOS)",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 3,
+      "trackedHours": 1.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8k"
+    },
+    {
+      "id": "1amuyh3ve8e",
+      "name": "Wrong currency symbol after locale change (Android)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 4,
+      "trackedHours": 12.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8e"
+    },
+    {
+      "id": "1amuyh3ve84",
+      "name": "Totals off by one cent in accounts",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 1,
+      "estimateHours": 1,
+      "trackedHours": 1,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve84"
+    },
+    {
+      "id": "1amuyh3ve81",
+      "name": "Update privacy labels",
+      "type": "chore",
+      "tags": [
+        "app-store"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 1,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve81"
+    },
+    {
+      "id": "1amuyh3ve7x",
+      "name": "Clean up feature flags for budgets",
+      "type": "chore",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 1,
+      "estimateHours": 5,
+      "trackedHours": 3.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7x"
+    },
+    {
+      "id": "1amuyh3ve7f",
+      "name": "Currency rates provider switch",
+      "type": "integration",
+      "tags": [
+        "third-party"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 1,
+      "estimateHours": 32,
+      "trackedHours": 54.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7f"
+    },
+    {
+      "id": "1amuyh3ve74",
+      "name": "Spike: charting library comparison",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 1,
+      "estimateHours": 3,
+      "trackedHours": 2.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve74"
+    },
+    {
+      "id": "1amuyh3ve6q",
+      "name": "Feature flags via LaunchDarkly",
+      "type": "integration",
+      "tags": [
+        "third-party"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 2,
+      "trackedHours": 5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6q"
+    },
+    {
+      "id": "1amuyh3ve6n",
+      "name": "Wrong currency symbol after locale change",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 1,
+      "estimateHours": 0.5,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6n"
+    },
+    {
+      "id": "1amuyh3vebw",
+      "name": "Onboarding checklist (iOS)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 2,
+      "estimateHours": 10,
+      "trackedHours": 11,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebw"
+    },
+    {
+      "id": "1amuyh3veam",
+      "name": "Push notification opens wrong screen (Android)",
+      "type": "bug",
+      "tags": [
+        "legacy",
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 1.5,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veam"
+    },
+    {
+      "id": "1amuyh3veae",
+      "name": "Spike: accessibility audit of notifications",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 2,
+      "estimateHours": 8,
+      "trackedHours": 7,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veae"
+    },
+    {
+      "id": "1amuyh3veac",
+      "name": "Apple Pay transaction import",
+      "type": "integration",
+      "tags": [
+        "api",
+        "payments",
+        "third-party"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 2,
+      "estimateHours": 12,
+      "trackedHours": 28,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veac"
+    },
+    {
+      "id": "1amuyh3vea1",
+      "name": "Update App Store screenshots",
+      "type": "chore",
+      "tags": [
+        "app-store",
+        "legacy",
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 2,
+      "estimateHours": 5,
+      "trackedHours": 6,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vea1"
+    },
+    {
+      "id": "1amuyh3vea0",
+      "name": "Upgrade React Native to latest minor: edge cases",
+      "type": "chore",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 1.5,
+      "trackedHours": 1,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vea0"
+    },
+    {
+      "id": "1amuyh3ve9y",
+      "name": "Pin favourite categories (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 2,
+      "estimateHours": 3,
+      "trackedHours": 4.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9y"
+    },
+    {
+      "id": "1amuyh3ve9t",
+      "name": "Back button loses filter state in notifications",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 2,
+      "estimateHours": 10,
+      "trackedHours": 11,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9t"
+    },
+    {
+      "id": "1amuyh3ve8v",
+      "name": "Tidy lint warnings in onboarding",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 2,
+      "estimateHours": 0.5,
+      "trackedHours": 0.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8v"
+    },
+    {
+      "id": "1amuyh3ve8m",
+      "name": "Monthly summary push digest (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 8,
+      "trackedHours": 12.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8m"
+    },
+    {
+      "id": "1amuyh3ve8h",
+      "name": "Shared budgets for households (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 32,
+      "trackedHours": 45.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8h"
+    },
+    {
+      "id": "1amuyh3ve8a",
+      "name": "Spike: charting library comparison (Android)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 2,
+      "estimateHours": 10,
+      "trackedHours": 9.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8a"
+    },
+    {
+      "id": "1amuyh3ve7g",
+      "name": "Split a transaction between categories (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 2,
+      "estimateHours": 5,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7g"
+    },
+    {
+      "id": "1amuyh3ve7e",
+      "name": "Spike: on-device categorisation model",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 2,
+      "estimateHours": 4,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7e"
+    },
+    {
+      "id": "1amuyh3ve7b",
+      "name": "Savings goal progress widget (iOS)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 6,
+      "trackedHours": 7.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7b"
+    },
+    {
+      "id": "1amuyh3ve71",
+      "name": "Calendar view of upcoming bills (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 2,
+      "estimateHours": 3,
+      "trackedHours": 7,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve71"
+    },
+    {
+      "id": "1amuyh3vebn",
+      "name": "Totals off by one cent in notifications",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 3,
+      "estimateHours": 1.5,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebn"
+    },
+    {
+      "id": "1amuyh3vebj",
+      "name": "Spike: reduce cold start time (Android)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 3,
+      "estimateHours": 8,
+      "trackedHours": 7,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebj"
+    },
+    {
+      "id": "1amuyh3vebg",
+      "name": "Apple Pay transaction import (Android)",
+      "type": "integration",
+      "tags": [
+        "api",
+        "payments",
+        "third-party"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 3,
+      "estimateHours": 3,
+      "trackedHours": 5.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebg"
+    },
+    {
+      "id": "1amuyh3vebc",
+      "name": "Race condition in notifications cache",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 3,
+      "estimateHours": 1,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebc"
+    },
+    {
+      "id": "1amuyh3veb9",
+      "name": "Multi-currency totals in insights",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 3,
+      "estimateHours": 3,
+      "trackedHours": 11.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veb9"
+    },
+    {
+      "id": "1amuyh3veap",
+      "name": "Spike: reduce cold start time",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 3,
+      "estimateHours": 8,
+      "trackedHours": 7.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veap"
+    },
+    {
+      "id": "1amuyh3vea7",
+      "name": "Totals off by one cent in goals",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 3,
+      "estimateHours": 2,
+      "trackedHours": 8.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vea7"
+    },
+    {
+      "id": "1amuyh3ve9n",
+      "name": "Weekly spending report email",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 3,
+      "estimateHours": 16,
+      "trackedHours": 20.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9n"
+    },
+    {
+      "id": "1amuyh3ve8d",
+      "name": "Crash when opening insights offline (Android)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 3,
+      "estimateHours": 1,
+      "trackedHours": 1,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8d"
+    },
+    {
+      "id": "1amuyh3ve8b",
+      "name": "Spike: offline-first storage options (Android)",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 3,
+      "estimateHours": 4,
+      "trackedHours": 3.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8b"
+    },
+    {
+      "id": "1amuyh3ve7t",
+      "name": "Rotate signing certificates",
+      "type": "chore",
+      "tags": [
+        "app-store",
+        "legacy"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 3,
+      "estimateHours": 1.5,
+      "trackedHours": 1,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7t"
+    },
+    {
+      "id": "1amuyh3ve7r",
+      "name": "Chart labels overlap on transactions",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 3,
+      "estimateHours": 3,
+      "trackedHours": 2.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7r"
+    },
+    {
+      "id": "1amuyh3ve7q",
+      "name": "Add recurring budget templates",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 3,
+      "estimateHours": 4,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7q"
+    },
+    {
+      "id": "1amuyh3ve7h",
+      "name": "Show spending forecast on settings screen",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 3,
+      "estimateHours": 6,
+      "trackedHours": 6,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7h"
+    },
+    {
+      "id": "1amuyh3ve70",
+      "name": "Calendar view of upcoming bills",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 3,
+      "estimateHours": 4,
+      "trackedHours": 6.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve70"
+    },
+    {
+      "id": "1amuyh3ve6p",
+      "name": "Duplicate transactions after sync",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 3,
+      "estimateHours": 5,
+      "trackedHours": 7.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6p"
+    },
+    {
+      "id": "1amuyh3ve6m",
+      "name": "Spike: encrypted local backup",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 3,
+      "estimateHours": 8,
+      "trackedHours": 9,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6m"
+    },
+    {
+      "id": "1amuyh3vec0",
+      "name": "Category colours reset after update (iOS)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 8,
+      "trackedHours": 13,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vec0"
+    },
+    {
+      "id": "1amuyh3vebq",
+      "name": "In-app feedback form: edge cases",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebq"
+    },
+    {
+      "id": "1amuyh3veb2",
+      "name": "Spike: encrypted local backup (iOS)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 3,
+      "trackedHours": 2.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veb2"
+    },
+    {
+      "id": "1amuyh3ve98",
+      "name": "Round-up savings rule: edge cases",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 8,
+      "trackedHours": 12.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve98"
+    },
+    {
+      "id": "1amuyh3ve96",
+      "name": "Home screen widget for budgets",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 4,
+      "estimateHours": 3,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve96"
+    },
+    {
+      "id": "1amuyh3ve92",
+      "name": "Connect Plaid sandbox for bank sync",
+      "type": "integration",
+      "tags": [
+        "api",
+        "third-party"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 8.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve92"
+    },
+    {
+      "id": "1amuyh3ve8y",
+      "name": "Spike: encrypted local backup (Android)",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 4,
+      "trackedHours": 4,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8y"
+    },
+    {
+      "id": "1amuyh3ve8r",
+      "name": "Remove dead code in settings",
+      "type": "chore",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8r"
+    },
+    {
+      "id": "1amuyh3ve8g",
+      "name": "Race condition in goals cache",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8g"
+    },
+    {
+      "id": "1amuyh3ve88",
+      "name": "Race condition in accounts cache (iOS)",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 4,
+      "estimateHours": 0.5,
+      "trackedHours": 1,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve88"
+    },
+    {
+      "id": "1amuyh3ve86",
+      "name": "Race condition in accounts cache (Android)",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 4,
+      "estimateHours": 3,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve86"
+    },
+    {
+      "id": "1amuyh3ve7c",
+      "name": "Tidy lint warnings in notifications",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 1.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7c"
+    },
+    {
+      "id": "1amuyh3ve78",
+      "name": "Savings goal progress widget (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 3.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve78"
+    },
+    {
+      "id": "1amuyh3ve75",
+      "name": "Pin favourite categories (Android)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 10,
+      "trackedHours": 14.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve75"
+    },
+    {
+      "id": "1amuyh3ve6x",
+      "name": "Split a transaction between categories",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 2.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6x"
+    },
+    {
+      "id": "1amuyh3ve6w",
+      "name": "Onboarding checklist",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 6,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6w"
+    },
+    {
+      "id": "1amuyh3veby",
+      "name": "Shared budgets for households: follow-up",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 5,
+      "estimateHours": 3,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veby"
+    },
+    {
+      "id": "1amuyh3vebf",
+      "name": "Add recurring budget templates (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 5,
+      "estimateHours": 16,
+      "trackedHours": 19.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebf"
+    },
+    {
+      "id": "1amuyh3vebe",
+      "name": "Spike: offline-first storage options: edge cases",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 3,
+      "trackedHours": 3.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebe"
+    },
+    {
+      "id": "1amuyh3veba",
+      "name": "Back button loses filter state in notifications (Android)",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 2,
+      "trackedHours": 2.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veba"
+    },
+    {
+      "id": "1amuyh3veb8",
+      "name": "Pin favourite categories: edge cases",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 5,
+      "estimateHours": 24,
+      "trackedHours": 32.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veb8"
+    },
+    {
+      "id": "1amuyh3veb5",
+      "name": "Rounding error in yearly totals (iOS)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 1.5,
+      "trackedHours": 1.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veb5"
+    },
+    {
+      "id": "1amuyh3veb1",
+      "name": "Add recurring budget templates (Android)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 5,
+      "estimateHours": 1,
+      "trackedHours": 2,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veb1"
+    },
+    {
+      "id": "1amuyh3vean",
+      "name": "Custom categories with icons",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 6,
+      "trackedHours": 5.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vean"
+    },
+    {
+      "id": "1amuyh3vea9",
+      "name": "Wrong currency symbol after locale change: edge cases",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 5,
+      "estimateHours": 4,
+      "trackedHours": 5.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vea9"
+    },
+    {
+      "id": "1amuyh3vea3",
+      "name": "Bill reminders",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 8,
+      "trackedHours": 8.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vea3"
+    },
+    {
+      "id": "1amuyh3ve9h",
+      "name": "Spike: on-device categorisation model (iOS)",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 5,
+      "estimateHours": 3,
+      "trackedHours": 2.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9h"
+    },
+    {
+      "id": "1amuyh3ve9c",
+      "name": "Rounding error in yearly totals",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 5,
+      "estimateHours": 1.5,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9c"
+    },
+    {
+      "id": "1amuyh3ve93",
+      "name": "Refresh design tokens",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 5,
+      "estimateHours": 0.5,
+      "trackedHours": 0.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve93"
+    },
+    {
+      "id": "1amuyh3ve90",
+      "name": "Totals off by one cent in budgets",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 5,
+      "estimateHours": 1,
+      "trackedHours": 2,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve90"
+    },
+    {
+      "id": "1amuyh3ve89",
+      "name": "Spike: offline-first storage options",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 5,
+      "estimateHours": 4,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve89"
+    },
+    {
+      "id": "1amuyh3ve77",
+      "name": "Race condition in accounts cache",
+      "type": "bug",
+      "tags": [
+        "api",
+        "legacy"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 5,
+      "estimateHours": 1,
+      "trackedHours": 1,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve77"
+    },
+    {
+      "id": "1amuyh3ve76",
+      "name": "Empty state flickers on settings",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 5,
+      "estimateHours": 1.5,
+      "trackedHours": 1.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve76"
+    },
+    {
+      "id": "1amuyh3vebx",
+      "name": "Keyboard covers amount field on small screens (iOS)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 6,
+      "estimateHours": 4,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebx"
+    },
+    {
+      "id": "1amuyh3vebk",
+      "name": "Push notification opens wrong screen (iOS)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 6,
+      "estimateHours": 1.5,
+      "trackedHours": 1.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebk"
+    },
+    {
+      "id": "1amuyh3vea2",
+      "name": "Onboarding checklist (Android)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 6,
+      "estimateHours": 20,
+      "trackedHours": 28.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vea2"
+    },
+    {
+      "id": "1amuyh3ve99",
+      "name": "Rename onboarding API fields",
+      "type": "chore",
+      "tags": [
+        "api",
+        "legacy"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 6,
+      "estimateHours": 3,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve99"
+    },
+    {
+      "id": "1amuyh3ve97",
+      "name": "Shared budgets for households (iOS)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 6,
+      "estimateHours": 5,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve97"
+    },
+    {
+      "id": "1amuyh3ve8z",
+      "name": "Push notification opens wrong screen",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 6,
+      "estimateHours": 8,
+      "trackedHours": 7.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8z"
+    },
+    {
+      "id": "1amuyh3ve8w",
+      "name": "Spike: on-device categorisation model (Android)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 6,
+      "estimateHours": 10,
+      "trackedHours": 9.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8w"
+    },
+    {
+      "id": "1amuyh3ve8p",
+      "name": "Update privacy labels (Android)",
+      "type": "chore",
+      "tags": [
+        "app-store"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 6,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8p"
+    },
+    {
+      "id": "1amuyh3ve8j",
+      "name": "Monthly summary push digest",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 6,
+      "estimateHours": 20,
+      "trackedHours": 21.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8j"
+    },
+    {
+      "id": "1amuyh3ve87",
+      "name": "Export onboarding to CSV",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 6,
+      "estimateHours": 5,
+      "trackedHours": 7.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve87"
+    },
+    {
+      "id": "1amuyh3ve7v",
+      "name": "Shared budgets for households",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 6,
+      "estimateHours": 12,
+      "trackedHours": 13.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7v"
+    },
+    {
+      "id": "1amuyh3ve7u",
+      "name": "Crash reporting via Sentry",
+      "type": "integration",
+      "tags": [
+        "third-party"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 6,
+      "estimateHours": 32,
+      "trackedHours": 34.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7u"
+    },
+    {
+      "id": "1amuyh3ve7j",
+      "name": "Upgrade React Native to latest minor (Android)",
+      "type": "chore",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 6,
+      "estimateHours": 1,
+      "trackedHours": 1,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7j"
+    },
+    {
+      "id": "1amuyh3ve6z",
+      "name": "Round-up savings rule (Android)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 6,
+      "estimateHours": 8,
+      "trackedHours": 7.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6z"
+    },
+    {
+      "id": "1amuyh3ve6t",
+      "name": "Pin favourite categories",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 6,
+      "estimateHours": 12,
+      "trackedHours": 15.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6t"
+    },
+    {
+      "id": "1amuyh3ve6r",
+      "name": "Upgrade React Native to latest minor",
+      "type": "chore",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 6,
+      "estimateHours": 1.5,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6r"
+    },
+    {
+      "id": "1amuyh3vebv",
+      "name": "Pin favourite categories: follow-up",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 7,
+      "estimateHours": 10,
+      "trackedHours": 10.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebv"
+    },
+    {
+      "id": "1amuyh3vebb",
+      "name": "Export onboarding to CSV (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 7,
+      "estimateHours": 24,
+      "trackedHours": 28.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebb"
+    },
+    {
+      "id": "1amuyh3veaa",
+      "name": "Date picker ignores first day of week",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 7,
+      "estimateHours": 4,
+      "trackedHours": 4.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veaa"
+    },
+    {
+      "id": "1amuyh3vea5",
+      "name": "Show spending forecast on notifications screen",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 7,
+      "estimateHours": 10,
+      "trackedHours": 9.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vea5"
+    },
+    {
+      "id": "1amuyh3ve9z",
+      "name": "Split a transaction between categories (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 7,
+      "estimateHours": 16,
+      "trackedHours": 19.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9z"
+    },
+    {
+      "id": "1amuyh3ve9w",
+      "name": "Shared budgets for households: edge cases",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 7,
+      "estimateHours": 8,
+      "trackedHours": 9.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9w"
+    },
+    {
+      "id": "1amuyh3ve9v",
+      "name": "Edit history for insights",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 7,
+      "estimateHours": 6,
+      "trackedHours": 6.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9v"
+    },
+    {
+      "id": "1amuyh3ve9k",
+      "name": "Rounding error in yearly totals (Android)",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 7,
+      "estimateHours": 2,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9k"
+    },
+    {
+      "id": "1amuyh3ve9f",
+      "name": "Update third-party licences page",
+      "type": "chore",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 7,
+      "estimateHours": 5,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve9f"
+    },
+    {
+      "id": "1amuyh3ve8x",
+      "name": "Multi-currency totals in onboarding",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 7,
+      "estimateHours": 16,
+      "trackedHours": 20.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8x"
+    },
+    {
+      "id": "1amuyh3ve8u",
+      "name": "Session expires during long edit",
+      "type": "bug",
+      "tags": [
+        "api",
+        "hotfix"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 7,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8u"
+    },
+    {
+      "id": "1amuyh3ve8q",
+      "name": "Currency rates provider switch (Android)",
+      "type": "integration",
+      "tags": [
+        "third-party"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 7,
+      "estimateHours": 20,
+      "trackedHours": 29.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8q"
+    },
+    {
+      "id": "1amuyh3ve85",
+      "name": "Spike: accessibility audit of onboarding",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 7,
+      "estimateHours": 4,
+      "trackedHours": 4,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve85"
+    },
+    {
+      "id": "1amuyh3ve7p",
+      "name": "In-app feedback form (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 7,
+      "estimateHours": 6,
+      "trackedHours": 15.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7p"
+    },
+    {
+      "id": "1amuyh3ve7k",
+      "name": "Back button loses filter state in goals",
+      "type": "bug",
+      "tags": [
+        "hotfix"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 7,
+      "estimateHours": 5,
+      "trackedHours": 5.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7k"
+    },
+    {
+      "id": "1amuyh3ve7a",
+      "name": "Round-up savings rule (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 7,
+      "estimateHours": 6,
+      "trackedHours": 6.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7a"
+    },
+    {
+      "id": "1amuyh3ve6u",
+      "name": "Round-up savings rule",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 7,
+      "estimateHours": 16,
+      "trackedHours": 14,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6u"
+    },
+    {
+      "id": "1amuyh3vebu",
+      "name": "Undo for deleted transactions",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 12,
+      "trackedHours": 12.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebu"
+    },
+    {
+      "id": "1amuyh3vebt",
+      "name": "Category colours reset after update (Android)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 8,
+      "estimateHours": 5,
+      "trackedHours": 7.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebt"
+    },
+    {
+      "id": "1amuyh3vebr",
+      "name": "Tidy lint warnings in accounts",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 4,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebr"
+    },
+    {
+      "id": "1amuyh3vebm",
+      "name": "Tag transactions in bulk",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 8,
+      "estimateHours": 12,
+      "trackedHours": 16,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebm"
+    },
+    {
+      "id": "1amuyh3vebd",
+      "name": "Keyboard covers amount field on small screens (Android)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 8,
+      "estimateHours": 4,
+      "trackedHours": 4.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vebd"
+    },
+    {
+      "id": "1amuyh3veb7",
+      "name": "Update App Store screenshots (Android)",
+      "type": "chore",
+      "tags": [
+        "app-store",
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veb7"
+    },
+    {
+      "id": "1amuyh3veak",
+      "name": "Edit history for settings",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 8,
+      "estimateHours": 16,
+      "trackedHours": 16.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3veak"
+    },
+    {
+      "id": "1amuyh3vead",
+      "name": "Race condition in settings cache",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 8,
+      "estimateHours": 5,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vead"
+    },
+    {
+      "id": "1amuyh3vea8",
+      "name": "In-app feedback form (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 8,
+      "estimateHours": 6,
+      "trackedHours": 6.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vea8"
+    },
+    {
+      "id": "1amuyh3vea6",
+      "name": "Sync with Google Calendar for bill dates",
+      "type": "integration",
+      "tags": [
+        "api",
+        "third-party"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 8,
+      "estimateHours": 6,
+      "trackedHours": 9.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3vea6"
+    },
+    {
+      "id": "1amuyh3ve94",
+      "name": "Category colours reset after update",
+      "type": "bug",
+      "tags": [
+        "legacy",
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 8,
+      "estimateHours": 5,
+      "trackedHours": 8,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve94"
+    },
+    {
+      "id": "1amuyh3ve8c",
+      "name": "Crash when opening insights offline",
+      "type": "bug",
+      "tags": [
+        "hotfix"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 8,
+      "estimateHours": 1,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve8c"
+    },
+    {
+      "id": "1amuyh3ve7n",
+      "name": "Import from Mint CSV",
+      "type": "integration",
+      "tags": [
+        "api",
+        "third-party"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 8,
+      "estimateHours": 12,
+      "trackedHours": 13.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve7n"
+    },
+    {
+      "id": "1amuyh3ve79",
+      "name": "In-app feedback form",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 32,
+      "trackedHours": 44.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve79"
+    },
+    {
+      "id": "1amuyh3ve73",
+      "name": "Savings goal progress widget",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 20,
+      "trackedHours": 29.25,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve73"
+    },
+    {
+      "id": "1amuyh3ve6v",
+      "name": "Stripe billing for premium plan",
+      "type": "integration",
+      "tags": [
+        "payments",
+        "third-party"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 32,
+      "trackedHours": 59.75,
+      "dateClosed": "2026-12-10",
+      "url": "https://app.clickup.com/t/1amuyh3ve6v"
+    }
+  ]
+}

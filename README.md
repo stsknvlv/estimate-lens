@@ -23,6 +23,15 @@ The page tells one short story first, with the analysis below it.
 4. **Is the team getting better?** The average overrun per sprint, and the share of tasks that finished close to plan.
 5. **Detailed analysis** (collapsed, each chart has a one-line "how to read this"): every task on an estimate-vs-actual scatter, bars by task type, tag, person or size, a task type × person heatmap, a worked "what to plan when you estimate 8 hours" table, the biggest misses and the full written review.
 
+## Choose your tool
+
+The page asks which tool the team plans work in, and a switcher in the header changes it (`?source=clickup` or `?source=jira` opens a link pre-selected).
+
+- **ClickUp** is real: `data/tasks.clickup.json` was read back from the demo space through the ClickUp API (`npm run clickup:import`).
+- **Jira** is a sample: the same made-up team with Jira's wording; the demo is not connected to a live Jira.
+
+Both hold identical numbers, so the analysis is the same. Only the tool wording changes.
+
 ## How the numbers work
 
 - Overrun ratio per task = tracked time ÷ estimated time.
