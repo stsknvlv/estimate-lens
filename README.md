@@ -8,7 +8,7 @@ tag, person and task size), explains the patterns in plain language and tells
 you how much to add to a new estimate. Everything is shown as "% longer than
 estimated", so it reads without any statistics background.
 
-**Live demo:** https://estimate-lens.vercel.app
+**Live demo:** https://estimate-lens-demo.vercel.app
 
 The public demo runs on a synthetic ClickUp team. It needs no accounts or keys,
 and visitors trigger no ClickUp or AI calls.
