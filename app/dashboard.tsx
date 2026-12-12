@@ -386,7 +386,7 @@ function EstimateCalculator({ tasks, people }: { tasks: Task[]; people: string[]
       <div className="panelHead">
         <div>
           <h2><Calculator size={17} /> Plan your next task</h2>
-          <p>Say what you would normally estimate. Estimate Lens shows how long it will likely take, based on how this team really performed.</p>
+          <p>Try it: move the slider, pick the kind of task and any risks. Estimate Lens shows how long it will likely take, based on how this team really performed.</p>
         </div>
       </div>
       <div className="calcGrid">
