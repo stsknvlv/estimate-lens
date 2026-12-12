@@ -71,6 +71,12 @@ export default function Dashboard({ data, insights }: { data: Dataset; insights:
       </header>
 
       <main className="content">
+        <section className="card brief" aria-label="In plain words">
+          <div><span>What it is</span><p>It compares the time your team planned for past tasks with the time they really took.</p></div>
+          <div><span>Why use it</span><p>People usually guess too low. This shows by how much, and for which kinds of work.</p></div>
+          <div><span>What you get</span><p>A number to add to your next estimate, so the deadlines you promise are realistic.</p></div>
+        </section>
+
         {/* ---------- 1. What it is, and the answer ---------- */}
         <section className="hero">
           <div className="heroText">
