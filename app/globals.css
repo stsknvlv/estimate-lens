@@ -33,7 +33,7 @@
   --tracked: #e0604a;
 }
 
-@media not all {
+@media all {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
     --page: #121212;
@@ -379,19 +379,16 @@ input[type="range"] { width: 100%; accent-color: var(--tracked); }
 .askAnswer { white-space: pre-wrap; color: var(--ink); }
 .askAnswer:empty { display: none; }
 
-/* ---------- look: a measuring instrument (graph paper, cobalt, mono figures) ---------- */
-:root { --page: #eef2fb; --card: #ffffff; --line: #d5ddef; --ink: #101a3a; --muted: #56618a; --chip: #e7ecfa; --chip-on: #2f4fd8; --chip-on-ink: #ffffff; --sel: #e6ecff; }
-body { background-image: linear-gradient(rgba(47, 79, 216, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 79, 216, 0.06) 1px, transparent 1px); background-size: 24px 24px; }
-.top { background: #101a3a; border-bottom: 0; color: #fff; }
-.top .brand small, .top .chip, .top .ghost { color: #c5d0f5; }
-.top .chip, .top .ghost, .top .picker select { background: #1b2750; border-color: #2e3c70; color: #fff; }
-.logo { background: #2f4fd8; color: #fff; }
-.hero { text-align: center; grid-template-columns: 1fr; justify-items: center; }
-.hero .lede { margin-inline: auto; }
-.hero > * { width: min(100%, 760px); }
-.card { border-radius: 20px; box-shadow: 0 10px 28px -18px rgba(16, 26, 58, 0.35); }
-.stat > strong, h1 em, .num { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
-.brief { background: #101a3a; border-color: #101a3a; }
-.brief > div { border-color: #2e3c70; }
-.brief span { color: #8ea2f0; }
-.brief p { color: #fff; }
+/* ---------- look: calm and dark, in the spirit of Steerdesk ---------- */
+:root, :root:where(:not([data-theme="light"])) {
+  color-scheme: dark;
+  --page: #101219; --card: #191c27; --line: #2b3040; --ink: #f1f3fb; --muted: #a6aec2; --faint: #7d869c;
+  --grid: #262b3b; --axis: #3a4156; --chip: #222637; --chip-on: #7fd0bd; --chip-on-ink: #0c1d1a; --sel: #232840;
+}
+.top { background: #151720; }
+.logo { background: var(--chip); color: #7fd0bd; border: 1px solid var(--line); border-radius: 10px; }
+.content { max-width: 1120px; gap: 14px; }
+h1 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2; letter-spacing: -0.025em; }
+h1 em { color: #7fd0bd; }
+.card, .budget { border-radius: 12px; }
+.brief span { color: #7fd0bd; }
