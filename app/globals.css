@@ -392,3 +392,14 @@ h1 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2; letter-spacing: -0.0
 h1 em { color: #7fd0bd; }
 .card, .budget { border-radius: 12px; }
 .brief span { color: #7fd0bd; }
+
+/* ---------- layout: the calculator comes first, as a tool you use ---------- */
+.content { max-width: 900px; }
+.content > * { order: 10; }
+.content > .hero { order: 1; grid-template-columns: 1fr; }
+.content > .brief { order: 2; background: none; border: 0; gap: 18px; }
+.content > .calc { order: 3; border-color: var(--chip-on); }
+.content > .stats { order: 4; }
+.content > .ask { order: 6; }
+.content > .foot { order: 20; }
+.brief > div, .brief > div:last-child { border: 0; border-left: 3px solid var(--chip-on); padding: 2px 0 2px 14px; }
