@@ -33,7 +33,7 @@
   --tracked: #e0604a;
 }
 
-@media all {
+@media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
     --page: #121212;
@@ -368,44 +368,3 @@ input[type="range"] { width: 100%; accent-color: var(--tracked); }
 .pickList button:hover { border-color: var(--ink); }
 .pickList strong { display: block; font-size: 15px; }
 .skip { justify-self: start; background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; }
-
-/* ---------- Steerdesk-style frame (shared by the demo suite) ---------- */
-:root, :root:where(:not([data-theme="light"])) {
-  color-scheme: dark;
-  --page: #101219; --card: #191c27; --line: #2b3040; --ink: #f1f3fb; --muted: #a6aec2; --faint: #7d869c;
-  --grid: #262b3b; --axis: #3a4156; --chip: #222637; --chip-on: #b0a4ff; --chip-on-ink: #17141f; --sel: #232042;
-  --accent: #a69aff;
-}
-.shell { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: 100vh; }
-.sidebar { background: #151720; border-right: 1px solid var(--line); height: 100vh; position: sticky; top: 0; padding: 24px 17px; display: flex; flex-direction: column; overflow-y: auto; }
-.sidebar .brand { display: flex; gap: 11px; align-items: center; font-size: 18px; font-weight: 750; letter-spacing: -0.045em; line-height: 1.2; }
-.sidebar .brand small { font-weight: 450; letter-spacing: 0; margin-top: 3px; }
-.sidebar .logo { display: grid; place-items: center; background: #30284c; color: #c0b5ff; border: 1px solid #483d67; border-radius: 11px; width: 40px; height: 40px; flex: none; }
-.workspace { display: flex; gap: 10px; align-items: center; margin: 30px 0 22px; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #1b1e2a; }
-.workspace b { font-size: 13px; display: block; }
-.projectIcon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #233b35; color: #8be3bb; font-weight: 800; flex: none; }
-.navLabel { font-size: 11px; font-weight: 750; letter-spacing: 0.12em; color: #929ab2; padding: 0 10px; margin-bottom: 9px; }
-.demoLabel { margin-top: 26px; }
-.sidebar nav { display: grid; gap: 5px; }
-.sidebar nav button, .demoNav a, .demoNav .here { display: flex; align-items: center; gap: 11px; text-align: left; padding: 10px; border: 1px solid transparent; background: transparent; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 14px; }
-.sidebar nav button:hover, .sidebar nav .selected, .demoNav a:hover { background: #28243c; color: #d8d0ff; border-color: #3d3457; }
-.demoNav a, .demoNav .here { display: block; padding: 8px 10px; }
-.demoNav small { color: #8189a0; }
-.demoNav .here { color: var(--ink); border-color: var(--line); background: #1b1e2a; }
-.sidebarFoot { margin-top: auto; color: var(--muted); padding: 18px 10px 0; font-size: 12px; }
-.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #86ddb4; margin-right: 5px; }
-.mainCol { min-width: 0; }
-.mainCol .top { position: sticky; top: 0; z-index: 5; background: var(--page); padding: 10px clamp(16px, 4vw, 44px); height: 56px; }
-.crumb { color: var(--muted); font-size: 14px; }
-.mainCol .content { max-width: 1240px; }
-.card { background: var(--card); }
-section[id] { scroll-margin-top: 72px; }
-@media (max-width: 760px) {
-  .shell { display: block; }
-  .sidebar { position: static; height: auto; padding: 14px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .workspace, .navLabel, .sidebarFoot, .demoNav { display: none; }
-  .sidebar nav { display: flex; overflow: auto; margin-top: 10px; }
-  .sidebar nav button { white-space: nowrap; padding: 7px 9px; font-size: 12px; }
-  .sidebar .brand small { display: none; }
-  .mainCol .top { position: static; }
-}

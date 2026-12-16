@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { LayoutDashboard, TrendingUp, BarChart3, ArrowDownRight, ArrowUpRight, Calculator, Code2, Crosshair, Info, Lightbulb, Sparkles, Target } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Calculator, Code2, Crosshair, Info, Lightbulb, Sparkles, Target } from "lucide-react";
 import { biggestMisses, calculate, groupBy, heatmap, sprintTrend, stats, type Dimension } from "../lib/analysis";
-import { Shell, type NavItem } from "./shell";
 import { addPercent } from "../lib/format";
 import { RETRO_AFTER_SPRINT } from "../lib/generate";
 import type { Insights } from "../lib/insights";
@@ -26,14 +25,6 @@ const typeLabel = (k: string) => TYPE_LABEL[k] ?? k;
 const firstName = (n: string) => n.split(" ")[0];
 const round1 = (v: number) => Math.round(v * 2) / 2;
 const geo = (v: number[]) => Math.exp(v.reduce((s, x) => s + Math.log(x), 0) / v.length);
-
-const NAV: NavItem[] = [
-  { id: "overview", label: "Overview", icon: <LayoutDashboard size={17} /> },
-  { id: "insights", label: "Three things to know", icon: <Lightbulb size={17} /> },
-  { id: "calculator", label: "Plan a task", icon: <Calculator size={17} /> },
-  { id: "trend", label: "Getting better?", icon: <TrendingUp size={17} /> },
-  { id: "analysis", label: "Detailed analysis", icon: <BarChart3 size={17} /> },
-];
 
 function View({ data, insights, tool, switcher }: { data: Dataset; insights: Insights; tool: "ClickUp" | "Jira"; switcher: ReactNode }) {
   const { tasks } = data;
@@ -65,15 +56,20 @@ function View({ data, insights, tool, switcher }: { data: Dataset; insights: Ins
   const tagAdd = worstTag ? addPercent(worstTag.factor) : 0;
 
   return (
-    <Shell
-      current="estimate-lens"
-      icon={<Crosshair size={20} />}
-      name="Estimate Lens"
-      tagline="planned vs real time"
-      context={{ letter: data.team[0], title: data.team, sub: `${tool} · ${tasks.length} closed ${noun}s` }}
-      nav={NAV}
-      right={<>{switcher}{REPO_URL && <a className="ghost" href={REPO_URL} target="_blank" rel="noreferrer"><Code2 size={15} /> Source</a>}</>}
-    >
+    <div className="page">
+      <header className="top">
+        <div className="brand">
+          <span className="logo" aria-hidden><Crosshair size={20} /></span>
+          <div>
+            Estimate Lens
+            <small>how long tasks really take vs. how long you said</small>
+          </div>
+        </div>
+        <div className="topMeta">
+          {switcher}
+          {REPO_URL && <a className="ghost" href={REPO_URL} target="_blank" rel="noreferrer"><Code2 size={15} /> Source</a>}
+        </div>
+      </header>
 
       <main className="content">
         <section className="card brief" aria-label="In plain words">
@@ -83,7 +79,7 @@ function View({ data, insights, tool, switcher }: { data: Dataset; insights: Ins
         </section>
 
         {/* ---------- 1. What it is, and the answer ---------- */}
-        <section className="hero" id="overview">
+        <section className="hero">
           <div className="heroText">
             <p className="eyebrow">Demo · {data.team}, a fictional team · {tasks.length} closed {tool} {noun}s · {trend.length} sprints</p>
             <h1>
@@ -109,7 +105,7 @@ function View({ data, insights, tool, switcher }: { data: Dataset; insights: Ins
         </section>
 
         {/* ---------- 2. Three things to know ---------- */}
-        <section id="insights">
+        <section>
           <h2 className="sectionTitle">Three things to know</h2>
           <div className="three">
             <article className="card know over">
@@ -139,7 +135,7 @@ function View({ data, insights, tool, switcher }: { data: Dataset; insights: Ins
         <EstimateCalculator tasks={tasks} people={data.people} />
 
         {/* ---------- 4. Trend ---------- */}
-        <section className="card panel" id="trend">
+        <section className="card panel">
           <div className="panelHead">
             <div>
               <h2>Is the team getting better?</h2>
@@ -156,7 +152,7 @@ function View({ data, insights, tool, switcher }: { data: Dataset; insights: Ins
         </section>
 
         {/* ---------- 5. Details ---------- */}
-        <details className="details" id="analysis">
+        <details className="details">
           <summary>
             <span>Detailed analysis</span>
             <small>every task plotted, breakdowns, heatmap, correction rules, biggest misses, the full written review</small>
@@ -348,7 +344,7 @@ function View({ data, insights, tool, switcher }: { data: Dataset; insights: Ins
           {REPO_URL && <a href={REPO_URL} target="_blank" rel="noreferrer">How it works →</a>}
         </footer>
       </main>
-    </Shell>
+    </div>
   );
 }
 
@@ -395,7 +391,7 @@ function EstimateCalculator({ tasks, people }: { tasks: Task[]; people: string[]
   const toggleTag = (t: string) => setTags((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
 
   return (
-    <section className="card panel calc" id="calculator">
+    <section className="card panel calc">
       <div className="panelHead">
         <div>
           <h2><Calculator size={17} /> Plan your next task</h2>
