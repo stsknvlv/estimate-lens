@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight, Calculator, Code2, Crosshair, Info, Lightbulb, Sparkles, Target } from "lucide-react";
 import { biggestMisses, calculate, groupBy, heatmap, sprintTrend, stats, type Dimension } from "../lib/analysis";
+import AskClaude from "./ask";
 import { addPercent } from "../lib/format";
 import { RETRO_AFTER_SPRINT } from "../lib/generate";
 import type { Insights } from "../lib/insights";
@@ -98,6 +99,8 @@ function View({ data, insights, tool, switcher }: { data: Dataset; insights: Ins
             </p>
           </div>
         </section>
+
+        <AskClaude source={tool.toLowerCase()} examples={["Where do we misjudge the most?", "How should I estimate an integration task?", "Are we getting better?"]} />
 
         <section className="stats two">
           <Stat icon={<Target size={16} />} label="Finished close to plan" value={fmtPct(overall.accurateShare)} note={`within ±20% of the estimate · ${Math.round(overall.accurateShare * tasks.length)} of ${tasks.length} tasks`} />
