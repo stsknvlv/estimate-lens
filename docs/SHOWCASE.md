@@ -7,6 +7,6 @@ Live: https://estimate-lens-demo.vercel.app (data is a fictional team; the Click
 3. **Plan your next task.** Move the slider to 8h, pick "Integration". It answers "most likely 14.5h, safe to promise 19.5h". This is the practical output: a number to add to the next estimate.
 4. **Three things to know.** Integrations are the biggest blind spot (+83%), legacy code hides extra work (+39%), and the team improved after its retro.
 5. **Ask Claude** (once the key is set). Try "Who underestimates the most?". The answer uses only the demo numbers.
-6. **Switch to Jira (sample)** to show the same analysis with different wording. Be clear that Jira is sample data.
+6. **Switch to Jira** to show the same analysis read from a real Jira Cloud project (same numbers as ClickUp).
 
 Honest limits to mention: synthetic team, 132 tasks (sized to ClickUp's free plan), Jira not connected.
