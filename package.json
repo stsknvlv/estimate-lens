@@ -11,7 +11,9 @@
     "generate:demo": "tsx scripts/generate-demo-data.ts",
     "generate:insights": "tsx scripts/generate-insights.ts",
     "clickup:seed": "tsx scripts/clickup-seed.ts",
-    "clickup:import": "tsx scripts/clickup-import.ts"
+    "clickup:import": "tsx scripts/clickup-import.ts",
+    "jira:seed": "tsx scripts/jira-seed.ts",
+    "jira:import": "tsx scripts/jira-import.ts"
   },
   "license": "ISC",
   "dependencies": {

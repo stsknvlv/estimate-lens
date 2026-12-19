@@ -348,8 +348,8 @@ function View({ data, insights, tool, switcher }: { data: Dataset; insights: Ins
 
         <footer className="foot">
           <p>
-            {tool === "Jira"
-              ? "Data: sample data shaped like a Jira project (issues, original estimate, time spent). It is the same made-up team as the ClickUp version; no Jira workspace is connected."
+            {data.source === "jira"
+              ? "Data: closed issues of a fictional team, read back from a demo project in Jira Cloud through the Jira API."
               : data.source === "clickup"
                 ? "Data: closed tasks of a fictional team, read back from a demo space in ClickUp through the ClickUp API."
                 : "Data: a synthetic, fictional ClickUp team generated with a fixed seed."}{" "}

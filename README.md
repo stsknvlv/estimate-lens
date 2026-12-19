@@ -28,7 +28,7 @@ The page tells one short story first, with the analysis below it.
 The page asks which tool the team plans work in, and a switcher in the header changes it (`?source=clickup` or `?source=jira` opens a link pre-selected).
 
 - **ClickUp** is real: `data/tasks.clickup.json` was read back from the demo space through the ClickUp API (`npm run clickup:import`).
-- **Jira** is a sample: the same made-up team with Jira's wording; the demo is not connected to a live Jira.
+- **Jira** is a real Jira Cloud project (`npm run jira:seed` creates it, `npm run jira:import` reads it back). Same made-up team and identical numbers as the ClickUp version. Needs `JIRA_EMAIL` and `JIRA_TOKEN` (an Atlassian API token) only to refresh the data, not to run the demo.
 
 Both hold identical numbers, so the analysis is the same. Only the tool wording changes.
 

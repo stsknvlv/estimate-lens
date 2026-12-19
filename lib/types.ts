@@ -26,7 +26,7 @@ export interface Task {
 }
 
 export interface Dataset {
-  source: "synthetic" | "clickup";
+  source: "synthetic" | "clickup" | "jira";
   team: string;
   workspace: string;
   generatedAt: string;

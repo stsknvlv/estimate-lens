@@ -1,0 +1,1932 @@
+{
+  "source": "jira",
+  "team": "Pocketly Mobile",
+  "workspace": "Jira Cloud site",
+  "generatedAt": "2026-12-19",
+  "sprints": [
+    {
+      "number": 1,
+      "name": "Sprint 1",
+      "start": "2026-08-17",
+      "end": "2026-08-21"
+    },
+    {
+      "number": 2,
+      "name": "Sprint 2",
+      "start": "2026-08-24",
+      "end": "2026-08-28"
+    },
+    {
+      "number": 3,
+      "name": "Sprint 3",
+      "start": "2026-08-31",
+      "end": "2026-09-04"
+    },
+    {
+      "number": 4,
+      "name": "Sprint 4",
+      "start": "2026-09-07",
+      "end": "2026-09-11"
+    },
+    {
+      "number": 5,
+      "name": "Sprint 5",
+      "start": "2026-09-14",
+      "end": "2026-09-18"
+    },
+    {
+      "number": 6,
+      "name": "Sprint 6",
+      "start": "2026-09-21",
+      "end": "2026-09-25"
+    },
+    {
+      "number": 7,
+      "name": "Sprint 7",
+      "start": "2026-09-28",
+      "end": "2026-10-02"
+    },
+    {
+      "number": 8,
+      "name": "Sprint 8",
+      "start": "2026-10-05",
+      "end": "2026-10-09"
+    }
+  ],
+  "people": [
+    "Anna Kowalski",
+    "Jonah Reed",
+    "Leo Park",
+    "Maya Chen",
+    "Priya Nair",
+    "Tomás Silva"
+  ],
+  "tasks": [
+    {
+      "id": "ELDEMO-1",
+      "name": "Keyboard covers amount field on small screens",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 1,
+      "estimateHours": 0.5,
+      "trackedHours": 1,
+      "dateClosed": "2026-08-17",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-1"
+    },
+    {
+      "id": "ELDEMO-2",
+      "name": "Wrong currency symbol after locale change (Android)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 4,
+      "trackedHours": 12.5,
+      "dateClosed": "2026-08-17",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-2"
+    },
+    {
+      "id": "ELDEMO-3",
+      "name": "Monthly summary push digest (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 1,
+      "estimateHours": 10,
+      "trackedHours": 9,
+      "dateClosed": "2026-08-17",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-3"
+    },
+    {
+      "id": "ELDEMO-4",
+      "name": "Spike: offline-first storage options (iOS)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 8,
+      "trackedHours": 7,
+      "dateClosed": "2026-08-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-4"
+    },
+    {
+      "id": "ELDEMO-5",
+      "name": "Wrong currency symbol after locale change",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 1,
+      "estimateHours": 0.5,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-08-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-5"
+    },
+    {
+      "id": "ELDEMO-6",
+      "name": "Duplicate transactions after sync (Android)",
+      "type": "bug",
+      "tags": [
+        "api",
+        "legacy"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 1,
+      "estimateHours": 4,
+      "trackedHours": 7.25,
+      "dateClosed": "2026-08-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-6"
+    },
+    {
+      "id": "ELDEMO-7",
+      "name": "Spike: charting library comparison",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 1,
+      "estimateHours": 3,
+      "trackedHours": 2.25,
+      "dateClosed": "2026-08-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-7"
+    },
+    {
+      "id": "ELDEMO-8",
+      "name": "Wrong currency symbol after locale change (iOS)",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 2,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-08-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-8"
+    },
+    {
+      "id": "ELDEMO-9",
+      "name": "Currency rates provider switch",
+      "type": "integration",
+      "tags": [
+        "third-party"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 1,
+      "estimateHours": 32,
+      "trackedHours": 54.5,
+      "dateClosed": "2026-08-19",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-9"
+    },
+    {
+      "id": "ELDEMO-10",
+      "name": "Biometric unlock",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 1,
+      "estimateHours": 1.5,
+      "trackedHours": 2.75,
+      "dateClosed": "2026-08-20",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-10"
+    },
+    {
+      "id": "ELDEMO-11",
+      "name": "Spike: offline-first storage options: follow-up",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 1,
+      "estimateHours": 4,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-08-20",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-11"
+    },
+    {
+      "id": "ELDEMO-12",
+      "name": "Update privacy labels",
+      "type": "chore",
+      "tags": [
+        "app-store"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 1,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-08-21",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-12"
+    },
+    {
+      "id": "ELDEMO-13",
+      "name": "Feature flags via LaunchDarkly",
+      "type": "integration",
+      "tags": [
+        "third-party"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 2,
+      "trackedHours": 5,
+      "dateClosed": "2026-08-21",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-13"
+    },
+    {
+      "id": "ELDEMO-14",
+      "name": "Totals off by one cent in accounts",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 1,
+      "estimateHours": 1,
+      "trackedHours": 1,
+      "dateClosed": "2026-08-21",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-14"
+    },
+    {
+      "id": "ELDEMO-15",
+      "name": "Clean up feature flags for budgets",
+      "type": "chore",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 1,
+      "estimateHours": 5,
+      "trackedHours": 3.25,
+      "dateClosed": "2026-08-21",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-15"
+    },
+    {
+      "id": "ELDEMO-16",
+      "name": "Upgrade React Native to latest minor (iOS)",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 1,
+      "estimateHours": 3,
+      "trackedHours": 1.75,
+      "dateClosed": "2026-08-21",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-16"
+    },
+    {
+      "id": "ELDEMO-17",
+      "name": "Tidy lint warnings in transactions",
+      "type": "chore",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 1,
+      "estimateHours": 3,
+      "trackedHours": 2.75,
+      "dateClosed": "2026-08-21",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-17"
+    },
+    {
+      "id": "ELDEMO-18",
+      "name": "Pin favourite categories (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 2,
+      "estimateHours": 3,
+      "trackedHours": 4.75,
+      "dateClosed": "2026-08-24",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-18"
+    },
+    {
+      "id": "ELDEMO-19",
+      "name": "Push notification opens wrong screen (Android)",
+      "type": "bug",
+      "tags": [
+        "legacy",
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 1.5,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-08-24",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-19"
+    },
+    {
+      "id": "ELDEMO-20",
+      "name": "Calendar view of upcoming bills (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 2,
+      "estimateHours": 3,
+      "trackedHours": 7,
+      "dateClosed": "2026-08-24",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-20"
+    },
+    {
+      "id": "ELDEMO-21",
+      "name": "Monthly summary push digest (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 8,
+      "trackedHours": 12.5,
+      "dateClosed": "2026-08-25",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-21"
+    },
+    {
+      "id": "ELDEMO-22",
+      "name": "Apple Pay transaction import",
+      "type": "integration",
+      "tags": [
+        "api",
+        "payments",
+        "third-party"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 2,
+      "estimateHours": 12,
+      "trackedHours": 28,
+      "dateClosed": "2026-08-25",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-22"
+    },
+    {
+      "id": "ELDEMO-23",
+      "name": "Upgrade React Native to latest minor: edge cases",
+      "type": "chore",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 1.5,
+      "trackedHours": 1,
+      "dateClosed": "2026-08-25",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-23"
+    },
+    {
+      "id": "ELDEMO-24",
+      "name": "Spike: on-device categorisation model",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 2,
+      "estimateHours": 4,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-08-26",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-24"
+    },
+    {
+      "id": "ELDEMO-25",
+      "name": "Spike: accessibility audit of notifications",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 2,
+      "estimateHours": 8,
+      "trackedHours": 7,
+      "dateClosed": "2026-08-26",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-25"
+    },
+    {
+      "id": "ELDEMO-26",
+      "name": "Update App Store screenshots",
+      "type": "chore",
+      "tags": [
+        "app-store",
+        "legacy",
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 2,
+      "estimateHours": 5,
+      "trackedHours": 6,
+      "dateClosed": "2026-08-26",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-26"
+    },
+    {
+      "id": "ELDEMO-27",
+      "name": "Back button loses filter state in notifications",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 2,
+      "estimateHours": 10,
+      "trackedHours": 11,
+      "dateClosed": "2026-08-26",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-27"
+    },
+    {
+      "id": "ELDEMO-28",
+      "name": "Spike: charting library comparison (Android)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 2,
+      "estimateHours": 10,
+      "trackedHours": 9.25,
+      "dateClosed": "2026-08-26",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-28"
+    },
+    {
+      "id": "ELDEMO-29",
+      "name": "Onboarding checklist (iOS)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 2,
+      "estimateHours": 10,
+      "trackedHours": 11,
+      "dateClosed": "2026-08-27",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-29"
+    },
+    {
+      "id": "ELDEMO-30",
+      "name": "Split a transaction between categories (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 2,
+      "estimateHours": 5,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-08-27",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-30"
+    },
+    {
+      "id": "ELDEMO-31",
+      "name": "Shared budgets for households (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 32,
+      "trackedHours": 45.25,
+      "dateClosed": "2026-08-28",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-31"
+    },
+    {
+      "id": "ELDEMO-32",
+      "name": "Tidy lint warnings in onboarding",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 2,
+      "estimateHours": 0.5,
+      "trackedHours": 0.5,
+      "dateClosed": "2026-08-28",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-32"
+    },
+    {
+      "id": "ELDEMO-33",
+      "name": "Savings goal progress widget (iOS)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 2,
+      "estimateHours": 6,
+      "trackedHours": 7.75,
+      "dateClosed": "2026-08-28",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-33"
+    },
+    {
+      "id": "ELDEMO-34",
+      "name": "Weekly spending report email",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 3,
+      "estimateHours": 16,
+      "trackedHours": 20.75,
+      "dateClosed": "2026-08-31",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-34"
+    },
+    {
+      "id": "ELDEMO-35",
+      "name": "Calendar view of upcoming bills",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 3,
+      "estimateHours": 4,
+      "trackedHours": 6.75,
+      "dateClosed": "2026-08-31",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-35"
+    },
+    {
+      "id": "ELDEMO-36",
+      "name": "Multi-currency totals in insights",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 3,
+      "estimateHours": 3,
+      "trackedHours": 11.75,
+      "dateClosed": "2026-09-01",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-36"
+    },
+    {
+      "id": "ELDEMO-37",
+      "name": "Race condition in notifications cache",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 3,
+      "estimateHours": 1,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-09-01",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-37"
+    },
+    {
+      "id": "ELDEMO-38",
+      "name": "Totals off by one cent in notifications",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 3,
+      "estimateHours": 1.5,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-09-01",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-38"
+    },
+    {
+      "id": "ELDEMO-39",
+      "name": "Totals off by one cent in goals",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 3,
+      "estimateHours": 2,
+      "trackedHours": 8.75,
+      "dateClosed": "2026-09-01",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-39"
+    },
+    {
+      "id": "ELDEMO-40",
+      "name": "Show spending forecast on settings screen",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 3,
+      "estimateHours": 6,
+      "trackedHours": 6,
+      "dateClosed": "2026-09-02",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-40"
+    },
+    {
+      "id": "ELDEMO-41",
+      "name": "Spike: reduce cold start time (Android)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 3,
+      "estimateHours": 8,
+      "trackedHours": 7,
+      "dateClosed": "2026-09-02",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-41"
+    },
+    {
+      "id": "ELDEMO-42",
+      "name": "Chart labels overlap on transactions",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 3,
+      "estimateHours": 3,
+      "trackedHours": 2.25,
+      "dateClosed": "2026-09-02",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-42"
+    },
+    {
+      "id": "ELDEMO-43",
+      "name": "Spike: encrypted local backup",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 3,
+      "estimateHours": 8,
+      "trackedHours": 9,
+      "dateClosed": "2026-09-02",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-43"
+    },
+    {
+      "id": "ELDEMO-44",
+      "name": "Spike: offline-first storage options (Android)",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 3,
+      "estimateHours": 4,
+      "trackedHours": 3.75,
+      "dateClosed": "2026-09-03",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-44"
+    },
+    {
+      "id": "ELDEMO-45",
+      "name": "Rotate signing certificates",
+      "type": "chore",
+      "tags": [
+        "app-store",
+        "legacy"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 3,
+      "estimateHours": 1.5,
+      "trackedHours": 1,
+      "dateClosed": "2026-09-03",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-45"
+    },
+    {
+      "id": "ELDEMO-46",
+      "name": "Add recurring budget templates",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 3,
+      "estimateHours": 4,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-09-04",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-46"
+    },
+    {
+      "id": "ELDEMO-47",
+      "name": "Crash when opening insights offline (Android)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 3,
+      "estimateHours": 1,
+      "trackedHours": 1,
+      "dateClosed": "2026-09-04",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-47"
+    },
+    {
+      "id": "ELDEMO-48",
+      "name": "Spike: reduce cold start time",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 3,
+      "estimateHours": 8,
+      "trackedHours": 7.75,
+      "dateClosed": "2026-09-04",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-48"
+    },
+    {
+      "id": "ELDEMO-49",
+      "name": "Apple Pay transaction import (Android)",
+      "type": "integration",
+      "tags": [
+        "api",
+        "payments",
+        "third-party"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 3,
+      "estimateHours": 3,
+      "trackedHours": 5.5,
+      "dateClosed": "2026-09-04",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-49"
+    },
+    {
+      "id": "ELDEMO-50",
+      "name": "Duplicate transactions after sync",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 3,
+      "estimateHours": 5,
+      "trackedHours": 7.5,
+      "dateClosed": "2026-09-04",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-50"
+    },
+    {
+      "id": "ELDEMO-51",
+      "name": "Pin favourite categories (Android)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 10,
+      "trackedHours": 14.5,
+      "dateClosed": "2026-09-07",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-51"
+    },
+    {
+      "id": "ELDEMO-52",
+      "name": "Split a transaction between categories",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 2.75,
+      "dateClosed": "2026-09-07",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-52"
+    },
+    {
+      "id": "ELDEMO-53",
+      "name": "Race condition in accounts cache (Android)",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 4,
+      "estimateHours": 3,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-09-07",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-53"
+    },
+    {
+      "id": "ELDEMO-54",
+      "name": "Savings goal progress widget (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 3.25,
+      "dateClosed": "2026-09-08",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-54"
+    },
+    {
+      "id": "ELDEMO-55",
+      "name": "Race condition in goals cache",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-09-08",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-55"
+    },
+    {
+      "id": "ELDEMO-56",
+      "name": "Spike: encrypted local backup (Android)",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 4,
+      "trackedHours": 4,
+      "dateClosed": "2026-09-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-56"
+    },
+    {
+      "id": "ELDEMO-57",
+      "name": "Remove dead code in settings",
+      "type": "chore",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-09-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-57"
+    },
+    {
+      "id": "ELDEMO-58",
+      "name": "In-app feedback form: edge cases",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-09-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-58"
+    },
+    {
+      "id": "ELDEMO-59",
+      "name": "Tidy lint warnings in notifications",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 1.5,
+      "dateClosed": "2026-09-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-59"
+    },
+    {
+      "id": "ELDEMO-60",
+      "name": "Home screen widget for budgets",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 4,
+      "estimateHours": 3,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-09-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-60"
+    },
+    {
+      "id": "ELDEMO-61",
+      "name": "Race condition in accounts cache (iOS)",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 4,
+      "estimateHours": 0.5,
+      "trackedHours": 1,
+      "dateClosed": "2026-09-10",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-61"
+    },
+    {
+      "id": "ELDEMO-62",
+      "name": "Category colours reset after update (iOS)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 8,
+      "trackedHours": 13,
+      "dateClosed": "2026-09-10",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-62"
+    },
+    {
+      "id": "ELDEMO-63",
+      "name": "Connect Plaid sandbox for bank sync",
+      "type": "integration",
+      "tags": [
+        "api",
+        "third-party"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 4,
+      "estimateHours": 2,
+      "trackedHours": 8.75,
+      "dateClosed": "2026-09-10",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-63"
+    },
+    {
+      "id": "ELDEMO-64",
+      "name": "Onboarding checklist",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 6,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-09-10",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-64"
+    },
+    {
+      "id": "ELDEMO-65",
+      "name": "Spike: encrypted local backup (iOS)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 4,
+      "estimateHours": 3,
+      "trackedHours": 2.25,
+      "dateClosed": "2026-09-10",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-65"
+    },
+    {
+      "id": "ELDEMO-66",
+      "name": "Round-up savings rule: edge cases",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 4,
+      "estimateHours": 8,
+      "trackedHours": 12.75,
+      "dateClosed": "2026-09-11",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-66"
+    },
+    {
+      "id": "ELDEMO-67",
+      "name": "Add recurring budget templates (Android)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 5,
+      "estimateHours": 1,
+      "trackedHours": 2,
+      "dateClosed": "2026-09-14",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-67"
+    },
+    {
+      "id": "ELDEMO-68",
+      "name": "Empty state flickers on settings",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 5,
+      "estimateHours": 1.5,
+      "trackedHours": 1.75,
+      "dateClosed": "2026-09-14",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-68"
+    },
+    {
+      "id": "ELDEMO-69",
+      "name": "Refresh design tokens",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 5,
+      "estimateHours": 0.5,
+      "trackedHours": 0.5,
+      "dateClosed": "2026-09-14",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-69"
+    },
+    {
+      "id": "ELDEMO-70",
+      "name": "Spike: offline-first storage options",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 5,
+      "estimateHours": 4,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-09-14",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-70"
+    },
+    {
+      "id": "ELDEMO-71",
+      "name": "Wrong currency symbol after locale change: edge cases",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 5,
+      "estimateHours": 4,
+      "trackedHours": 5.5,
+      "dateClosed": "2026-09-15",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-71"
+    },
+    {
+      "id": "ELDEMO-72",
+      "name": "Shared budgets for households: follow-up",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 5,
+      "estimateHours": 3,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-09-15",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-72"
+    },
+    {
+      "id": "ELDEMO-73",
+      "name": "Custom categories with icons",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 6,
+      "trackedHours": 5.25,
+      "dateClosed": "2026-09-15",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-73"
+    },
+    {
+      "id": "ELDEMO-74",
+      "name": "Rounding error in yearly totals (iOS)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 1.5,
+      "trackedHours": 1.75,
+      "dateClosed": "2026-09-17",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-74"
+    },
+    {
+      "id": "ELDEMO-75",
+      "name": "Race condition in accounts cache",
+      "type": "bug",
+      "tags": [
+        "api",
+        "legacy"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 5,
+      "estimateHours": 1,
+      "trackedHours": 1,
+      "dateClosed": "2026-09-17",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-75"
+    },
+    {
+      "id": "ELDEMO-76",
+      "name": "Pin favourite categories: edge cases",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 5,
+      "estimateHours": 24,
+      "trackedHours": 32.75,
+      "dateClosed": "2026-09-17",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-76"
+    },
+    {
+      "id": "ELDEMO-77",
+      "name": "Back button loses filter state in notifications (Android)",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 2,
+      "trackedHours": 2.25,
+      "dateClosed": "2026-09-17",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-77"
+    },
+    {
+      "id": "ELDEMO-78",
+      "name": "Totals off by one cent in budgets",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 5,
+      "estimateHours": 1,
+      "trackedHours": 2,
+      "dateClosed": "2026-09-17",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-78"
+    },
+    {
+      "id": "ELDEMO-79",
+      "name": "Rounding error in yearly totals",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 5,
+      "estimateHours": 1.5,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-09-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-79"
+    },
+    {
+      "id": "ELDEMO-80",
+      "name": "Bill reminders",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 8,
+      "trackedHours": 8.25,
+      "dateClosed": "2026-09-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-80"
+    },
+    {
+      "id": "ELDEMO-81",
+      "name": "Spike: on-device categorisation model (iOS)",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 5,
+      "estimateHours": 3,
+      "trackedHours": 2.75,
+      "dateClosed": "2026-09-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-81"
+    },
+    {
+      "id": "ELDEMO-82",
+      "name": "Spike: offline-first storage options: edge cases",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 5,
+      "estimateHours": 3,
+      "trackedHours": 3.25,
+      "dateClosed": "2026-09-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-82"
+    },
+    {
+      "id": "ELDEMO-83",
+      "name": "Add recurring budget templates (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 5,
+      "estimateHours": 16,
+      "trackedHours": 19.25,
+      "dateClosed": "2026-09-18",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-83"
+    },
+    {
+      "id": "ELDEMO-84",
+      "name": "Export onboarding to CSV",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 6,
+      "estimateHours": 5,
+      "trackedHours": 7.25,
+      "dateClosed": "2026-09-21",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-84"
+    },
+    {
+      "id": "ELDEMO-85",
+      "name": "Round-up savings rule (Android)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 6,
+      "estimateHours": 8,
+      "trackedHours": 7.75,
+      "dateClosed": "2026-09-21",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-85"
+    },
+    {
+      "id": "ELDEMO-86",
+      "name": "Rename onboarding API fields",
+      "type": "chore",
+      "tags": [
+        "api",
+        "legacy"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 6,
+      "estimateHours": 3,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-09-21",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-86"
+    },
+    {
+      "id": "ELDEMO-87",
+      "name": "Push notification opens wrong screen",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 6,
+      "estimateHours": 8,
+      "trackedHours": 7.75,
+      "dateClosed": "2026-09-22",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-87"
+    },
+    {
+      "id": "ELDEMO-88",
+      "name": "Upgrade React Native to latest minor",
+      "type": "chore",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 6,
+      "estimateHours": 1.5,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-09-22",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-88"
+    },
+    {
+      "id": "ELDEMO-89",
+      "name": "Shared budgets for households (iOS)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 6,
+      "estimateHours": 5,
+      "trackedHours": 4.5,
+      "dateClosed": "2026-09-22",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-89"
+    },
+    {
+      "id": "ELDEMO-90",
+      "name": "Shared budgets for households",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 6,
+      "estimateHours": 12,
+      "trackedHours": 13.5,
+      "dateClosed": "2026-09-22",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-90"
+    },
+    {
+      "id": "ELDEMO-91",
+      "name": "Onboarding checklist (Android)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 6,
+      "estimateHours": 20,
+      "trackedHours": 28.75,
+      "dateClosed": "2026-09-23",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-91"
+    },
+    {
+      "id": "ELDEMO-92",
+      "name": "Update privacy labels (Android)",
+      "type": "chore",
+      "tags": [
+        "app-store"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 6,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-09-23",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-92"
+    },
+    {
+      "id": "ELDEMO-93",
+      "name": "Spike: on-device categorisation model (Android)",
+      "type": "spike",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 6,
+      "estimateHours": 10,
+      "trackedHours": 9.25,
+      "dateClosed": "2026-09-24",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-93"
+    },
+    {
+      "id": "ELDEMO-94",
+      "name": "Monthly summary push digest",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 6,
+      "estimateHours": 20,
+      "trackedHours": 21.75,
+      "dateClosed": "2026-09-24",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-94"
+    },
+    {
+      "id": "ELDEMO-95",
+      "name": "Upgrade React Native to latest minor (Android)",
+      "type": "chore",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 6,
+      "estimateHours": 1,
+      "trackedHours": 1,
+      "dateClosed": "2026-09-24",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-95"
+    },
+    {
+      "id": "ELDEMO-96",
+      "name": "Pin favourite categories",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 6,
+      "estimateHours": 12,
+      "trackedHours": 15.5,
+      "dateClosed": "2026-09-25",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-96"
+    },
+    {
+      "id": "ELDEMO-97",
+      "name": "Keyboard covers amount field on small screens (iOS)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 6,
+      "estimateHours": 4,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-09-25",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-97"
+    },
+    {
+      "id": "ELDEMO-98",
+      "name": "Push notification opens wrong screen (iOS)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 6,
+      "estimateHours": 1.5,
+      "trackedHours": 1.5,
+      "dateClosed": "2026-09-25",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-98"
+    },
+    {
+      "id": "ELDEMO-99",
+      "name": "Crash reporting via Sentry",
+      "type": "integration",
+      "tags": [
+        "third-party"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 6,
+      "estimateHours": 32,
+      "trackedHours": 34.25,
+      "dateClosed": "2026-09-25",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-99"
+    },
+    {
+      "id": "ELDEMO-100",
+      "name": "Round-up savings rule (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 7,
+      "estimateHours": 6,
+      "trackedHours": 6.5,
+      "dateClosed": "2026-09-28",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-100"
+    },
+    {
+      "id": "ELDEMO-101",
+      "name": "Spike: accessibility audit of onboarding",
+      "type": "spike",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 7,
+      "estimateHours": 4,
+      "trackedHours": 4,
+      "dateClosed": "2026-09-28",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-101"
+    },
+    {
+      "id": "ELDEMO-102",
+      "name": "Show spending forecast on notifications screen",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 7,
+      "estimateHours": 10,
+      "trackedHours": 9.5,
+      "dateClosed": "2026-09-28",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-102"
+    },
+    {
+      "id": "ELDEMO-103",
+      "name": "Round-up savings rule",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 7,
+      "estimateHours": 16,
+      "trackedHours": 14,
+      "dateClosed": "2026-09-29",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-103"
+    },
+    {
+      "id": "ELDEMO-104",
+      "name": "Back button loses filter state in goals",
+      "type": "bug",
+      "tags": [
+        "hotfix"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 7,
+      "estimateHours": 5,
+      "trackedHours": 5.5,
+      "dateClosed": "2026-09-29",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-104"
+    },
+    {
+      "id": "ELDEMO-105",
+      "name": "Multi-currency totals in onboarding",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Anna Kowalski",
+      "sprint": 7,
+      "estimateHours": 16,
+      "trackedHours": 20.5,
+      "dateClosed": "2026-09-30",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-105"
+    },
+    {
+      "id": "ELDEMO-106",
+      "name": "Pin favourite categories: follow-up",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 7,
+      "estimateHours": 10,
+      "trackedHours": 10.25,
+      "dateClosed": "2026-09-30",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-106"
+    },
+    {
+      "id": "ELDEMO-107",
+      "name": "Date picker ignores first day of week",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 7,
+      "estimateHours": 4,
+      "trackedHours": 4.75,
+      "dateClosed": "2026-09-30",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-107"
+    },
+    {
+      "id": "ELDEMO-108",
+      "name": "Currency rates provider switch (Android)",
+      "type": "integration",
+      "tags": [
+        "third-party"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 7,
+      "estimateHours": 20,
+      "trackedHours": 29.75,
+      "dateClosed": "2026-10-01",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-108"
+    },
+    {
+      "id": "ELDEMO-109",
+      "name": "Edit history for insights",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 7,
+      "estimateHours": 6,
+      "trackedHours": 6.25,
+      "dateClosed": "2026-10-01",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-109"
+    },
+    {
+      "id": "ELDEMO-110",
+      "name": "Update third-party licences page",
+      "type": "chore",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 7,
+      "estimateHours": 5,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-10-01",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-110"
+    },
+    {
+      "id": "ELDEMO-111",
+      "name": "Rounding error in yearly totals (Android)",
+      "type": "bug",
+      "tags": [
+        "legacy"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 7,
+      "estimateHours": 2,
+      "trackedHours": 2.5,
+      "dateClosed": "2026-10-01",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-111"
+    },
+    {
+      "id": "ELDEMO-112",
+      "name": "Session expires during long edit",
+      "type": "bug",
+      "tags": [
+        "api",
+        "hotfix"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 7,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-10-01",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-112"
+    },
+    {
+      "id": "ELDEMO-113",
+      "name": "Export onboarding to CSV (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 7,
+      "estimateHours": 24,
+      "trackedHours": 28.25,
+      "dateClosed": "2026-10-02",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-113"
+    },
+    {
+      "id": "ELDEMO-114",
+      "name": "In-app feedback form (Android)",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 7,
+      "estimateHours": 6,
+      "trackedHours": 15.5,
+      "dateClosed": "2026-10-02",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-114"
+    },
+    {
+      "id": "ELDEMO-115",
+      "name": "Shared budgets for households: edge cases",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 7,
+      "estimateHours": 8,
+      "trackedHours": 9.75,
+      "dateClosed": "2026-10-02",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-115"
+    },
+    {
+      "id": "ELDEMO-116",
+      "name": "Split a transaction between categories (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 7,
+      "estimateHours": 16,
+      "trackedHours": 19.25,
+      "dateClosed": "2026-10-02",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-116"
+    },
+    {
+      "id": "ELDEMO-117",
+      "name": "Race condition in settings cache",
+      "type": "bug",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 8,
+      "estimateHours": 5,
+      "trackedHours": 4.25,
+      "dateClosed": "2026-10-05",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-117"
+    },
+    {
+      "id": "ELDEMO-118",
+      "name": "Undo for deleted transactions",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 12,
+      "trackedHours": 12.75,
+      "dateClosed": "2026-10-05",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-118"
+    },
+    {
+      "id": "ELDEMO-119",
+      "name": "Import from Mint CSV",
+      "type": "integration",
+      "tags": [
+        "api",
+        "third-party"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 8,
+      "estimateHours": 12,
+      "trackedHours": 13.75,
+      "dateClosed": "2026-10-06",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-119"
+    },
+    {
+      "id": "ELDEMO-120",
+      "name": "Category colours reset after update",
+      "type": "bug",
+      "tags": [
+        "legacy",
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 8,
+      "estimateHours": 5,
+      "trackedHours": 8,
+      "dateClosed": "2026-10-06",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-120"
+    },
+    {
+      "id": "ELDEMO-121",
+      "name": "Tidy lint warnings in accounts",
+      "type": "chore",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 4,
+      "trackedHours": 3.5,
+      "dateClosed": "2026-10-06",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-121"
+    },
+    {
+      "id": "ELDEMO-122",
+      "name": "Sync with Google Calendar for bill dates",
+      "type": "integration",
+      "tags": [
+        "api",
+        "third-party"
+      ],
+      "assignee": "Jonah Reed",
+      "sprint": 8,
+      "estimateHours": 6,
+      "trackedHours": 9.25,
+      "dateClosed": "2026-10-06",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-122"
+    },
+    {
+      "id": "ELDEMO-123",
+      "name": "Tag transactions in bulk",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 8,
+      "estimateHours": 12,
+      "trackedHours": 16,
+      "dateClosed": "2026-10-07",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-123"
+    },
+    {
+      "id": "ELDEMO-124",
+      "name": "In-app feedback form (iOS)",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 8,
+      "estimateHours": 6,
+      "trackedHours": 6.25,
+      "dateClosed": "2026-10-07",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-124"
+    },
+    {
+      "id": "ELDEMO-125",
+      "name": "Stripe billing for premium plan",
+      "type": "integration",
+      "tags": [
+        "payments",
+        "third-party"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 32,
+      "trackedHours": 59.75,
+      "dateClosed": "2026-10-08",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-125"
+    },
+    {
+      "id": "ELDEMO-126",
+      "name": "Crash when opening insights offline",
+      "type": "bug",
+      "tags": [
+        "hotfix"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 8,
+      "estimateHours": 1,
+      "trackedHours": 1.25,
+      "dateClosed": "2026-10-08",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-126"
+    },
+    {
+      "id": "ELDEMO-127",
+      "name": "Edit history for settings",
+      "type": "feature",
+      "tags": [
+        "api"
+      ],
+      "assignee": "Priya Nair",
+      "sprint": 8,
+      "estimateHours": 16,
+      "trackedHours": 16.75,
+      "dateClosed": "2026-10-08",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-127"
+    },
+    {
+      "id": "ELDEMO-128",
+      "name": "In-app feedback form",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 32,
+      "trackedHours": 44.25,
+      "dateClosed": "2026-10-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-128"
+    },
+    {
+      "id": "ELDEMO-129",
+      "name": "Category colours reset after update (Android)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Leo Park",
+      "sprint": 8,
+      "estimateHours": 5,
+      "trackedHours": 7.5,
+      "dateClosed": "2026-10-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-129"
+    },
+    {
+      "id": "ELDEMO-130",
+      "name": "Update App Store screenshots (Android)",
+      "type": "chore",
+      "tags": [
+        "app-store",
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 1,
+      "trackedHours": 0.75,
+      "dateClosed": "2026-10-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-130"
+    },
+    {
+      "id": "ELDEMO-131",
+      "name": "Savings goal progress widget",
+      "type": "feature",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Tomás Silva",
+      "sprint": 8,
+      "estimateHours": 20,
+      "trackedHours": 29.25,
+      "dateClosed": "2026-10-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-131"
+    },
+    {
+      "id": "ELDEMO-132",
+      "name": "Keyboard covers amount field on small screens (Android)",
+      "type": "bug",
+      "tags": [
+        "ui"
+      ],
+      "assignee": "Maya Chen",
+      "sprint": 8,
+      "estimateHours": 4,
+      "trackedHours": 4.75,
+      "dateClosed": "2026-10-09",
+      "url": "https://stsknvlv.atlassian.net/browse/ELDEMO-132"
+    }
+  ]
+}

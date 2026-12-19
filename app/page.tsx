@@ -1,5 +1,5 @@
 import clickup from "../data/tasks.clickup.json";
-import sample from "../data/tasks.json";
+import jira from "../data/tasks.jira.json";
 import insights from "../data/insights.json";
 import type { Dataset } from "../lib/types";
 import type { Insights } from "../lib/insights";
@@ -18,10 +18,10 @@ const sources: Source[] = [
   },
   {
     id: "jira",
-    label: "Jira (sample)",
+    label: "Jira",
     tool: "Jira",
-    note: "Sample data shaped like a Jira project. Not connected to a live Jira.",
-    data: sample as Dataset,
+    note: "A real Jira Cloud project, read back through the Jira API.",
+    data: jira as Dataset,
   },
 ];
 
