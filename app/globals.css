@@ -411,3 +411,7 @@ h1 em { color: #7fd0bd; }
   .picker select { max-width: 92px; }
   .ghost { padding: 6px 8px; font-size: 12px; }
 }
+@media (max-width: 640px) {
+  .logo { display: none; }
+  .top { gap: 8px; }
+}
