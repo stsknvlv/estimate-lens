@@ -440,3 +440,7 @@ h1 em { color: #7fd0bd; }
 .luNote { font-size: 12.5px; color: var(--faint); }
 .content > .lu { order: 7; }
 @media (max-width: 640px) { .luGrid { grid-template-columns: 1fr; } }
+
+.luSend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.luOk { font-size: 13px; color: #2f7d4f; }
+.luErr { font-size: 13px; color: #b3412f; }
