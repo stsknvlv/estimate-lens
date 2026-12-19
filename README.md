@@ -10,8 +10,8 @@ estimated", so it reads without any statistics background.
 
 **Live demo:** https://estimate-lens-demo.vercel.app
 
-The public demo runs on a synthetic ClickUp team. It needs no accounts or keys,
-and visitors trigger no ClickUp or AI calls.
+The public demo runs on a synthetic ClickUp team. It needs no accounts or keys to browse.
+Visitors trigger no ClickUp calls; the optional "Ask Claude" box calls the Claude API (see below).
 
 ## What you see
 
@@ -31,6 +31,11 @@ The page asks which tool the team plans work in, and a switcher in the header ch
 - **Jira** is a sample: the same made-up team with Jira's wording; the demo is not connected to a live Jira.
 
 Both hold identical numbers, so the analysis is the same. Only the tool wording changes.
+
+
+## Ask Claude
+
+Below the headline there is a box where a visitor can ask a question about the data in plain words. The answer comes from Claude (model `claude-haiku-5-5` by default, set `CLAUDE_MODEL` to change it). The server sends Claude only the demo's numbers, so it can answer from them and nothing else, and it never invents figures. Protection: same-site requests only, 8 questions per visitor per 10 minutes, 150 per day per server instance. Without `ANTHROPIC_API_KEY` the box says Claude is not connected and the rest of the page works as before.
 
 ## How the numbers work
 

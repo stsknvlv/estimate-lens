@@ -403,3 +403,11 @@ h1 em { color: #7fd0bd; }
 .content > .ask { order: 6; }
 .content > .foot { order: 20; }
 .brief > div, .brief > div:last-child { border: 0; border-left: 3px solid var(--chip-on); padding: 2px 0 2px 14px; }
+
+/* Phone header: keep the tool picker and the Source link inside the screen */
+@media (max-width: 640px) {
+  .topMeta { gap: 6px; min-width: 0; }
+  .picker { font-size: 11px; padding: 3px 6px; gap: 4px; }
+  .picker select { max-width: 92px; }
+  .ghost { padding: 6px 8px; font-size: 12px; }
+}
