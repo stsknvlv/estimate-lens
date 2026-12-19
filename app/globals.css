@@ -415,3 +415,28 @@ h1 em { color: #7fd0bd; }
   .logo { display: none; }
   .top { gap: 8px; }
 }
+
+/* Live updates card */
+.lu { padding: 18px 20px; display: grid; gap: 14px; }
+.lu h2 { font-size: 17px; margin: 0 0 4px; }
+.lu .luHead p { color: var(--muted); font-size: 14px; max-width: 70ch; }
+.luGrid { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 20px; align-items: start; }
+.luLabel { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 6px; padding: 0; }
+.luSelect { font: inherit; width: 100%; color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.luRules { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
+.luRule { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.luRule input { margin-top: 3px; }
+.luBtn { justify-self: start; padding: 9px 16px; border-radius: 8px; border: 0; background: var(--chip-on); color: var(--chip-on-ink); font-weight: 650; }
+.luBtn:disabled { opacity: 0.5; }
+.luPhone { max-width: 420px; display: grid; gap: 8px; padding: 14px; border-radius: 16px; background: var(--page); border: 1px solid var(--line); }
+.luApp { font-size: 12px; color: var(--muted); }
+.luBubble { padding: 9px 12px; border-radius: 14px 14px 14px 4px; font-size: 14px; line-height: 1.4; background: var(--chip); border: 1px solid var(--line); }
+.luBubble small { display: block; text-align: right; font-size: 11px; color: var(--faint); margin-top: 2px; }
+.luPhone.ch-telegram .luBubble { border-left: 3px solid #2aabee; }
+.luPhone.ch-whatsapp .luBubble { border-left: 3px solid #25d366; }
+.luPhone.ch-slack .luBubble { border-left: 3px solid #e01e5a; }
+.luPhone.ch-teams .luBubble { border-left: 3px solid #7b83eb; }
+.luPhone.ch-email .luBubble { border-left: 3px solid var(--muted); }
+.luNote { font-size: 12.5px; color: var(--faint); }
+.content > .lu { order: 7; }
+@media (max-width: 640px) { .luGrid { grid-template-columns: 1fr; } }

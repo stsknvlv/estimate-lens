@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight, Calculator, Code2, Crosshair, Info, Lightbulb, Sparkles, Target } from "lucide-react";
 import { biggestMisses, calculate, groupBy, heatmap, sprintTrend, stats, type Dimension } from "../lib/analysis";
 import AskClaude from "./ask";
+import LiveUpdates from "./live-updates";
 import { addPercent } from "../lib/format";
 import { RETRO_AFTER_SPRINT } from "../lib/generate";
 import type { Insights } from "../lib/insights";
@@ -99,6 +100,16 @@ function View({ data, insights, tool, switcher }: { data: Dataset; insights: Ins
             </p>
           </div>
         </section>
+
+        <LiveUpdates
+          product="Estimate Lens"
+          intro={`Get a short message when the team's estimates drift, even when you are away from your desk. Pick where it should arrive and what counts as urgent.`}
+          rules={[
+            { id: "over", label: `a ${noun} runs far over its estimate`, message: `${noun[0].toUpperCase()}${noun.slice(1)} "${misses[0].task.name}" took ${fmtH(misses[0].task.trackedHours)} against ${fmtH(misses[0].task.estimateHours)} estimated (+${Math.round((misses[0].ratio - 1) * 100)}%).` },
+            { id: "team", label: "the team falls behind its plan", message: `Tasks are taking ${overPct}% longer than planned: ${unplanned}h nobody planned for.` },
+            { id: "type", label: "one kind of work keeps slipping", message: `${worstType.key[0].toUpperCase()}${worstType.key.slice(1)} tasks run ${Math.round((worstType.factor - 1) * 100)}% over. Add about ${typeAdd}% to the next estimate.` },
+          ]}
+        />
 
         <AskClaude source={tool.toLowerCase()} examples={["Where do we misjudge the most?", "How should I estimate an integration task?", "Are we getting better?"]} />
 
